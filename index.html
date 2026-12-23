@@ -3613,25 +3613,7 @@ const ADMIN_PEEK = PLUM_VIEW || (() => { try { return localStorage.getItem('wam.
   /* news filed to go out after a card (e.g. a late replacement on the next card) waits until that card is over */
   if (!ADMIN_PEEK) { const live = new Set(DB.events.filter(e => e.status !== 'Completed').map(e => e.id)); const hold = new Set(DB.notes.filter(n => n.when === 'after' && live.has(n.ev)).map(n => n.id));
     if (hold.size) { DB.notes = DB.notes.filter(n => !hold.has(n.id)); DB.fighters.forEach(f => { if (f.notes) f.notes = f.notes.filter(i => !hold.has(i)); }); } }
-  /* announced cards come out in two steps: on release day, the poster plus the main and co-main event;
-     the rest of the card (and the fight-card graphic) when the card before it ends, Thursday 10 PM ET */
-  const nowDT = new Intl.DateTimeFormat('sv-SE', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}).format(new Date()).replace(' ', 'T');
-  DB.events.forEach(e => {
-    if (e.status !== 'Upcoming' || !e.release || hidEv.has(e.id) || e.gp) return; // tournaments come out whole on release day
-    const prev = DB.events.find(x => x.num === e.num - 1); if (!prev || !prev.date) return;
-    const fullAt = prev.date + 'T22:00'; if (nowDT >= fullAt) return;
-    const keep = new Set(e.fights.filter(t => { const x = DB.fights.find(y => y.t === t); return x && /^(Main Event|Co-Main Event)$/.test(x.pos || ''); }));
-    if (!keep.size) e.fights.slice(-2).forEach(t => keep.add(t));
-    const info = {prev: prev.name.split(':')[0], at: fullAt, n: e.fights.length};
-    if (ADMIN_PEEK) { e.partialPeek = info; return; }
-    e.partial = info;
-    const hidFt = new Set(e.fights.filter(t => !keep.has(t)));
-    e.fights = e.fights.filter(t => keep.has(t));
-    DB.fights = DB.fights.filter(x => !hidFt.has(x.t));
-    DB.fighters.forEach(f => { f.fights = f.fights.filter(t => !hidFt.has(t)); if (hidFt.has(f.next)) f.next = ''; });
-    (DB.rivals || []).forEach(r => { r.fights = r.fights.filter(t => !hidFt.has(t)); if (hidFt.has(r.next)) r.next = ''; });
-    if (DB.art && DB.art[e.id]) delete DB.art[e.id].card; // the fight-card graphic waits too
-  });
+  /* announced cards come out whole on release day (no more two-step undercard reveal) */
 }
 const $ = s => document.querySelector(s);
 const F = new Map(DB.fighters.map(x => [x.id, x]));
