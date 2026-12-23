@@ -2901,6 +2901,8 @@ html.retro .mag-val .up{color:#007a00!important}
 /* smooth scrolling: cards and buttons that scroll with the page sit on a near-black background, so a live blur behind them looks the same but has to be redrawn every frame. Only fixed bars and pop-ups keep it. */
 :is(#view,#sheetbody) :not(:is(.fav-star,.mc-zoom,.mc-open,.fp-modal,.bdg-pop,.peek,.peek-menu,.arc-pause,.lightbox,.nt-banner,.off-bar,.live-pill,.tl-ghost,.bl-save)){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #view,#sheetbody{-webkit-overflow-scrolling:touch}
+/* long pages: skip drawing fight cards and lists that are far off screen, so scrolling stays light */
+#sheetbody article.cp,#sheetbody .list{content-visibility:auto;contain-intrinsic-size:auto 360px}
 
 /* ===== light mode (generated from the dark styles by light_css.py, then hand fixes) ===== */
 :root[data-look="light"][data-look],:root[data-look="light"][data-look][data-theme],:root[data-look="light"][data-look][data-theme="dark"],:root[data-look="light"][data-look][data-theme="light"]{
@@ -15297,14 +15299,17 @@ body.addEventListener('animationend', e => { if (e.target === body) body.classLi
   const scrimEl = sheet.querySelector('.scrim');
   const paint = () => { raf = 0; const y = Math.max(0, dy); panel.style.transform = `translate3d(0,${y}px,0)`; scrimEl.style.setProperty('opacity', String(Math.max(0, 1 - y / (innerHeight * .9))), 'important'); };
   panel.addEventListener('touchstart', e => {
-    mode = ''; if (e.touches.length !== 1 || ZOOM.t) return;
+    mode = ''; pAttach(false); if (e.touches.length !== 1 || ZOOM.t) return;
     if (e.target.closest('input,textarea,select,canvas,.arc-stage,[data-noswipe],.ev-grid.scroll-x')) return;
     const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); dx = dy = 0;
     const pr = panel.getBoundingClientRect();
     mode = sx - pr.left < 26 ? 'edge' : (e.target.closest('.panel-bar') || body.scrollTop <= 0) ? 'maybe' : '';
     zOK = mode !== 'edge' && innerWidth < 700 && !e.target.closest('.panel-bar') && !!body.querySelector('.ev-hero:not(.sm) img'); zPrev = sy; if (zOK) mode = '';
+    pAttach(mode !== '' || (zOK && body.scrollTop <= 0));
   }, {passive: true});
-  panel.addEventListener('touchmove', e => {
+  /* the blocking touchmove listener is only attached when a gesture could need it (at the very top, the edge, or the grab bar);
+     mid-page scrolling never waits on script, so it stays smooth */
+  const pMove = e => {
     if (zOK && (!mode || mode === 'zoom')) {   /* poster pages: pull past the top to stretch the poster, push back to scroll again, all in one swipe */
       const t = e.touches[0], y = t.clientY;
       if (mode === 'zoom') { e.preventDefault(); const d = y - zBase; if (d >= 0) { if (body.scrollTop) body.scrollTop = 0; zSet(d); } else { zSet(0); body.scrollTop = -d; } return; }
@@ -15321,9 +15326,10 @@ body.addEventListener('animationend', e => { if (e.target === body) body.classLi
       if (!raf) raf = requestAnimationFrame(paint);
     }
     else if (mode === 'edge') { if (Math.abs(dy) > Math.abs(dx) + 6 && dx < 24) { mode = ''; body.style.transform = ''; return; } if (dx > 0) { e.preventDefault(); body.style.transition = 'none'; body.style.transform = `translateX(${dx}px)`; body.style.boxShadow = '-12px 0 30px rgba(0,0,0,.35)'; } }
-  }, {passive: false});
+  };
+  let pOn = false; const pAttach = on => { if (on === pOn) return; pOn = on; if (on) panel.addEventListener('touchmove', pMove, {passive: false}); else panel.removeEventListener('touchmove', pMove, {passive: false}); };
   const end = () => {
-    const m = mode; mode = '';
+    const m = mode; mode = ''; setTimeout(() => pAttach(false), 0);
     if (m === 'zoom') { zDrag = false; zT = 1; zH = null; if (!zF) zF = requestAnimationFrame(zLoop); return; }
     if (m !== 'down' && m !== 'edge') return;
     const dt = Math.max(1, Date.now() - t0), ease = 'cubic-bezier(.32,.72,0,1)';
