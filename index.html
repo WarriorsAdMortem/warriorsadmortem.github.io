@@ -14267,7 +14267,7 @@ function bonusSummary(fs) {
   return `<section class="sec"><h3 class="h3">Bonuses</h3><dl class="kv">${keys.map(k => `<dt>${esc(k)}</dt><dd>${esc(by[k].join('; '))}</dd>`).join('')}</dl></section>`;
 }
 const partialNote = e => e.partial ? `<p class="callout part-note">📣 <b>Main and co-main event announced.</b> The rest of the card will be announced during ${esc(e.partial.prev)}.</p>` : '';
-function sheetEvent(id) { const e0 = E.get(id); if (!e0) return `<p class="empty">This card isn't out yet. Check back soon.</p>`; return (e0 && e0.peek ? `<p class="callout peek-note">🔒 <b>Only you can see this card.</b> It goes public on ${esc(fmtDate(e0.peek))}.</p>` : '') + (e0.partialPeek ? `<p class="callout peek-note">🔒 <b>Fans only see the poster, main event and co-main right now.</b> The full card and fight-card graphic show for everyone after ${esc(e0.partialPeek.prev)} ends (${esc(fmtDate(e0.partialPeek.at.slice(0, 10)))}, 10 PM ET).</p>` : '') + partialNote(e0) + sheetEvent0(id) + (e0.partialPeek || e0.peek ? '' : nwEventNews(id)); }
+function sheetEvent(id) { const e0 = E.get(id); if (!e0) return `<p class="empty">This card isn't out yet. Check back soon.</p>`; return (e0 && e0.peek ? `<p class="callout peek-note">🔒 <b>Only you can see this card.</b> It goes public on ${esc(fmtDate(e0.peek))}.</p>` : '') + '' + partialNote(e0) + sheetEvent0(id) + (e0.partialPeek || e0.peek ? '' : nwEventNews(id)); }
 function sheetEvent0(id) {
   const e = E.get(id);
   const fs = e.fights.map(t => X.get(t));
