@@ -1,4 +1,4 @@
-const C = 'wam-1798079650', M = 'wam-media';
+const C = 'wam-1798080749', M = 'wam-media';
 /* M (photos, posters, belts) survives site updates so offline pictures don't have to download again */
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/manifest.webmanifest', '/icon-192.png', '/favicon.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== M).map(k => caches.delete(k)))).then(() => self.clients.claim())));
