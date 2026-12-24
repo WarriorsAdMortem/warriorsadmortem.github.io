@@ -10437,7 +10437,7 @@ document.addEventListener('click', async ev => {
   // pay out bets and picks for the fights that have betting lines
   let paid = 0, perr = '';
   const {data: lines} = await ACC.sb.from('mc_lines').select('*').eq('event_id', e.id).eq('settled', false);
-  for (const l of lines || []) { const x = X.get(l.fight_id); if (!x || x.res === 'Scheduled') continue; const win = x.res === 'Win' ? x.w : null; const r = await ACC.sb.rpc('mc_settle', {p_fight: l.fight_id, p_winner: win, p_method: win ? methodCat(x.m) : null, p_round: win && x.r ? parseInt(x.r, 10) : null}); if (r.error) { perr = r.error.message; break; } paid += r.data || 0; }
+  for (const l of lines || []) { const x = X.get(l.fight_id); if (!x || x.res === 'Scheduled' || (x.res === 'Win' && !x.r)) continue; const win = x.res === 'Win' ? x.w : null; const r = await ACC.sb.rpc('mc_settle', {p_fight: l.fight_id, p_winner: win, p_method: win ? methodCat(x.m) : null, p_round: win && x.r ? parseInt(x.r, 10) : null}); if (r.error) { perr = r.error.message; break; } paid += r.data || 0; }
   if (paid) pushCall({type: 'betwins'});
   const main = X.get(e.fights[e.fights.length - 1]);
   if (main && main.res !== 'Scheduled') pushCall({type: 'broadcast', topic: 'results', title: `${evShort(e.id)} results are in`, body: main.res === 'Win' ? `Main event: ${fname(main.w)} def. ${fname(main.l)} by ${how(main)}.` : `Main event: ${main.res}.`, url: '/#week'});
@@ -12379,7 +12379,7 @@ async function adminAutoPay() {
   if (AUTO_PAID || !ACC.admin || !ACC.sb || ACC.demo) return; AUTO_PAID = true;
   try {
     const {data: lines} = await ACC.sb.from('mc_lines').select('*').eq('settled', false);
-    const ready = (lines || []).filter(l => { const x = X.get(l.fight_id); return x && x.res !== 'Scheduled'; });
+    const ready = (lines || []).filter(l => { const x = X.get(l.fight_id); return x && x.res !== 'Scheduled' && !(x.res === 'Win' && !x.r); });   /* wait for the round on finishes, so round bets pay right */
     if (!ready.length) return;
     let n = 0, done = 0, err = '', evs = new Set();
     for (const l of ready) {
@@ -12395,7 +12395,7 @@ async function adminAutoPay() {
 async function adminPay() {
   const box = $('#adm-pay'); if (!box || !ACC.admin) return;
   const {data: lines} = await ACC.sb.from('mc_lines').select('*').eq('settled', false);
-  const ready = (lines || []).filter(l => { const x = X.get(l.fight_id); return x && x.res !== 'Scheduled'; });
+  const ready = (lines || []).filter(l => { const x = X.get(l.fight_id); return x && x.res !== 'Scheduled' && !(x.res === 'Win' && !x.r); });   /* wait for the round on finishes, so round bets pay right */
   const waiting = (lines || []).length - ready.length;
   if (!ready.length) { box.innerHTML = `<p class="idline">Bets and picks pay out here once a card's results are in the site data. ${waiting ? `${waiting} fight${waiting === 1 ? ' is' : 's are'} waiting on results.` : 'Nothing waiting right now.'}</p>`; return; }
   const byEv = {}; ready.forEach(l => (byEv[l.event_id] = byEv[l.event_id] || []).push(l));
@@ -12403,7 +12403,7 @@ async function adminPay() {
   box.querySelectorAll('[data-paycard]').forEach(b => b.onclick = async () => {
     if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to pay out'; b.classList.add('warn'); return; }
     b.disabled = true; let n = 0, err = '';
-    for (const l of byEv[b.dataset.paycard]) {
+    for (const l of byEv[b.dataset.paycard]) { if ((X.get(l.fight_id) || {}).res === 'Win' && !X.get(l.fight_id).r) continue;
       const x = X.get(l.fight_id), win = x.res === 'Win' ? x.w : null;
       const {data, error} = await ACC.sb.rpc('mc_settle', {p_fight: l.fight_id, p_winner: win, p_method: win ? methodCat(x.m) : null, p_round: win && x.r ? parseInt(x.r, 10) : null});
       if (error) { err = error.message; break; } n += data || 0;
