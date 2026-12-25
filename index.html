@@ -11976,6 +11976,8 @@ async function mcOpen(kind) {
   if (isGift && !error) MC.gifts.add(gk);
   if (error || !data || !data.length) { MC.busy = false; mcCloseOverlays(); MC.msg = esc((error && error.message) || 'Something went wrong. Try again.'); render(); return; }
   const pulls = data.map(r => ({o: r, c: MCC.get(r.card_id)})).filter(x => x.c).sort((a, b) => MC_ORDER.indexOf(b.c.r) - MC_ORDER.indexOf(a.c.r));
+  /* cards newer than this copy of the site: they're saved, so reload to show them instead of an empty pack */
+  if (pulls.length < data.length) { MC.owned = data.concat(MC.owned); MC.busy = false; mcCloseOverlays(); MC.msg = 'Your new cards are saved in your collection. Refreshing the site to show them…'; render(); setTimeout(() => location.reload(), 1500); return; }
   MC.owned = data.concat(MC.owned);
   if (MC_LOCAL) { mcSaveLocal(); mcPaintPurse(); } else await mcRefreshWallet();
   o.innerHTML = `<div class="mc-oin" role="dialog" aria-modal="true" aria-label="${esc(name)}"><p class="eyebrow">${esc(name)}</p><div class="mc-reveal">${pulls.map((p, i) => `<button type="button" class="mc-flipbtn" data-mc="flip:${i}" aria-label="Reveal card ${i + 1}"><span class="mc-glow" style="--g:var(--mc-${p.c.r})"></span><span class="mc-flip"><span class="face"><span class="mc-back"><i class="mc-logo"></i><span>Mortem Cards</span></span></span><span class="face front">${mcCard(p.c, p.o.serial ? {serial: p.o.serial} : {})}</span></span></button>`).join('')}</div>
