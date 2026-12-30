@@ -3716,6 +3716,7 @@ function fightRounds(x) {
   if (x.ev === 'evt-002') return x.pos === 'Main Event' ? 8 : 6;
   const e = E.get(x.ev) || {};
   if (e.gp && e.gp.rules) return x.gpr === 'f' || /(^|\s)final$/i.test(x.pos || '') ? 5 : 3; // Grand Prix: three 5-minute rounds, the final is five
+  if (x.ev === 'evt-068') return x.pos === 'Main Event' ? 5 : 3;   // Uncus Maximus: only the final went five
   if (x.title || e.promo === 'GMMA') return 5;
   const pair = [x.a.id, x.b.id].sort().join('|');
   if (e.promo === 'WAM' && (x.pos === 'Main Event' || x.pos === 'Co-Main Event') && pair !== 'ftr-017|ftr-044') return 5;
