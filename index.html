@@ -10927,8 +10927,10 @@ function fotnPoll(e) {
 const AWARD_VOTE = {opens: '2026-12-31', closes: '2027-01-07', closeAt: Date.UTC(2027, 0, 8, 1), show: '2027-01-07', until: '2027-01-14'};
 const awTodayET = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date());
 /* awards season: ballot opens Dec 31, show Jan 7, results stay up front for a week after */
-const awardSeason = () => { const t = awTodayET(); return (t >= AWARD_VOTE.opens || (typeof ADMIN_PEEK !== 'undefined' && ADMIN_PEEK)) && t <= AWARD_VOTE.until; };
-const awardVoteOpen = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date()) >= AWARD_VOTE.opens;
+/* LXXV counts for the 2026 awards, so nominees and the ballot go live once its results are posted (not just the date) */
+const awardCardDone = () => ((typeof E !== 'undefined' && E.get('evt-092')) || {}).status === 'Completed';
+const awardSeason = () => { const t = awTodayET(); return ((t >= AWARD_VOTE.opens && awardCardDone()) || (typeof ADMIN_PEEK !== 'undefined' && ADMIN_PEEK)) && t <= AWARD_VOTE.until; };
+const awardVoteOpen = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date()) >= AWARD_VOTE.opens && awardCardDone();
 const nomsLive = () => awardVoteOpen() || ADMIN_PEEK;
 const nomsFor = k => nomsLive() ? ((DB.nominees || {})[RACE_Y] || {})[k] : null;
 const nomStrike = x => { const R = (DB.rounds || {})[x.t], f = R && R[R.length - 1].fin, k = (f && f[1]) || (DB.finstrike || {})[x.t]; return k ? ' · ' + k.toLowerCase() : ''; };
@@ -11021,7 +11023,7 @@ function balCatHtml(k, name, D) {
   return `<section class="sec bl-cat" data-blcat="${k}"><h2 class="h2">${esc(name)}</h2>${RACE_HOW[k] ? `<p class="lede">${esc(RACE_HOW[k])}</p>` : ''}<ol class="bl-list">${L.map((v, i) => balItem(k, v, i, D)).join('')}</ol><div class="bl-res" data-blres="${k}"></div></section>`;
 }
 function sheetBallot() {
-  if (!nomsLive()) return '<p class="empty">The 2026 awards ballot opens on December 31.</p>';
+  if (!nomsLive()) return '<p class="empty">The 2026 awards ballot opens on December 31, right after WAM LXXV.</p>';
   const D = raceData();
   return `<div class="page-h"><p class="eyebrow">${RACE_Y} WAM Awards · fan ballot</p><h1 class="h1">Rank the nominees</h1><p class="lede">In every category, put the nominees in order from <b>most deserved</b> to <b>least deserved</b> with the arrows. Your whole order counts: the higher you rank someone, the more points they get. When voting ends, <b>the top 4 overall in each category are the ones considered for the award</b>, and the rest are honorable mentions. You can change your ballot until it closes when the show starts on Jan 7.${!awardVoteOpen() ? ' <b>🔒 Only you can see this until Dec 31.</b>' : ''}</p></div>
   ${balCats().map(([k, name]) => balCatHtml(k, name, D)).join('')}
@@ -11064,7 +11066,7 @@ function awardSpotHtml() {
 }
 function awardPollsHtml() {
   if (!nomsLive()) return ''; // the year-end fan vote opens on New Year's Eve with the official nominees
-  const t = awTodayET(), lock = !awardVoteOpen() ? ' · 🔒 only you can see this until Dec 31' : '';
+  const t = awTodayET(), lock = !awardVoteOpen() ? ' · 🔒 only you can see this until the LXXV results are posted' : '';
   if (!balClosed()) return `<section class="sec bl-cta"><p class="eyebrow">${RACE_Y} fan ballot · voting open until Jan 7${lock}</p><h2 class="h2">Rank the nominees</h2><p class="lede">Put every nominee in all ${balCats().length} categories in order, from most deserved to least deserved. The top 4 overall in each category are considered for the award, and the rest are honorable mentions. Voting closes Jan 7 when the show starts.</p><button type="button" class="nw-go" data-open="ballot:${RACE_Y}">Fill out your ballot ›</button></section>`;
   return `<section class="sec bl-cta"><p class="eyebrow">${RACE_Y} fan ballot · voting closed</p><h2 class="h2">${t < AWARD_VOTE.show ? 'The fans have spoken' : 'Fan ballot results'}</h2><p class="lede">${t < AWARD_VOTE.show ? 'Voting is closed. The top 4 in each category are up for the award at the WAM Awards on Thursday, Jan 7.' : 'See how the fans ranked every nominee, next to the official winners.'}</p><button type="button" class="nw-go" data-open="ballot:${RACE_Y}">See the fan rankings ›</button></section>`;
 }
@@ -14880,7 +14882,7 @@ function sheetComing() {
   </ul></section>
   <section class="sec"><h3 class="h3">Dates</h3><ul class="cu-list">
     ${now < dec1 ? `<li>📅 <b>Dec 3, after WAM LXXI</b>: ${WRAP_Y} WAM Wrapped and the year-end fan vote open automatically</li>` : `<li>✅ ${WRAP_Y} Wrapped is open</li>`}
-    ${awardVoteOpen() ? `<li>✅ The award fan vote is open until the show starts Jan 7</li>` : `<li>📅 <b>Dec 31</b>: award nominees and the fan vote go live (voting closes Jan 7 at showtime). You can already see them 🔒</li>`}
+    ${awardVoteOpen() ? `<li>✅ The award fan vote is open until the show starts Jan 7</li>` : `<li>📅 <b>Dec 31</b>: award nominees and the fan vote go live right after WAM LXXV (voting closes Jan 7 at showtime). You can already see them 🔒</li>`}
     <li>🏆 After the last card of ${WRAP_Y} is paid out: "Give out ${WRAP_Y} prizes" on the Wrapped page</li>
   </ul></section>
   <section class="sec"><h3 class="h3">Every week, on its own</h3><ul class="cu-list">
