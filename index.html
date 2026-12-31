@@ -10959,7 +10959,7 @@ async function discordSync() {
 }
 /* a Discord picture that changed since it was saved stops loading: show the plain dot instead of a broken image */
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && /discordapp\.(com|net)/.test(t.src || '') && !t.dataset.dead) { t.dataset.dead = '1'; const d = document.createElement('span'); d.className = 'acct-dot ' + (t.className || ''); t.replaceWith(d); } }, true);
-const PW_ON = false; // flip on once "Confirm email" is off in Supabase
+const PW_ON = true; // flip on once "Confirm email" is off in Supabase
 const GOOGLE_ON = false; // flip on once Google sign-in is set up in Supabase
 const accVia = () => { const a = (ACC.user && ACC.user.app_metadata) || {}, ps = a.providers || [a.provider]; return ps.includes('discord') ? 'Discord' : ps.includes('google') ? 'Google' : 'a username'; };
 /* profile picture: upload a photo (shrunk on the phone to a small square), use a fighter photo, or the Discord/Google one */
