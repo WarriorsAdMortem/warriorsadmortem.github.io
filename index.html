@@ -2939,6 +2939,7 @@ html.retro .mag-val .up{color:#007a00!important}
 .ah-hint{color:#7a5a3a}
 
 .efo{margin-top:4px}
+.gg-wrap{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72)}.gg{width:min(420px,100%);display:grid;gap:10px;padding:18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.4)}.gg .h2{margin:0}.gg .pk-meta{margin:0}.gg-b{display:flex;gap:14px;align-items:center}
 .bl-vid{grid-column:1/-1;display:block;position:relative;aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:#000;margin-top:4px}.bl-vid canvas{width:100%;height:100%;display:block}.bl-win{font-size:13px;font-weight:700;color:var(--gold,#e2b34a)}.bl-pic img{width:100%;height:100%;object-fit:cover;display:block}.bl-vid i{position:absolute;left:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;font-style:normal;color:#fadbad;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:99px}
 .efo-track{position:relative;height:calc(min(56.25vw, 420px) + 55vh)}
 .efo-stage{position:sticky;top:64px;aspect-ratio:16/9;max-height:420px;width:100%;border-radius:18px;overflow:hidden;background:#000}
@@ -3569,6 +3570,8 @@ html.retro .mag-val .up{color:#007a00!important}
 :root[data-look="light"] .ah-frame:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:#f2f2f7}
 :root[data-look="light"] .ah-btn:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:#1f1f1f}
 :root[data-look="light"] .ah-btn.ghost:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){box-shadow:inset 0 0 0 2px rgba(231,1,16,0.5)}
+:root[data-look="light"] .gg-wrap:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:rgba(242,242,247,0.72)}
+:root[data-look="light"] .gg:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){box-shadow:0 20px 60px rgba(0,0,0,0.112)}
 :root[data-look="light"] .bl-vid:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:#f2f2f7}
 :root[data-look="light"] .bl-win:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:var(--gold,#916a14)}
 :root[data-look="light"] .bl-vid i:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:rgba(0,0,0,0.193);color:#cf7e08}
@@ -10910,6 +10913,28 @@ document.addEventListener('submit', async ev => {
 });
 document.addEventListener('input', ev => { if (ev.target.name === 'bgc') { const r = ev.target.parentElement.querySelector('input[type=radio]'); if (r) r.checked = true; } });
 const PROFILE_COLORS = [['', 'None'], ['#b3261e', 'WAM red'], ['#d4a72c', 'Gold'], ['#e8692b', 'Orange'], ['#2e9e5b', 'Green'], ['#1f9aa6', 'Teal'], ['#2f6fdb', 'Blue'], ['#5865f2', 'Discord blurple'], ['#7b3fd1', 'Purple'], ['#d23c86', 'Pink'], ['#6b7280', 'Steel'], ['#3a2a1a', 'Leather']];
+/* no account? fans can still pick, vote and send a ballot: they just give a name (saved as a guest on this device) */
+const GUEST_K = 'wam.guestname';
+const guestName = () => { try { return localStorage.getItem(GUEST_K) || ''; } catch (e) { return ''; } };
+async function guestSave(name) {
+  const u = await ensureUser(); if (!u) return false;
+  try { localStorage.setItem(GUEST_K, name); } catch (e) {}
+  try { await ACC.sb.from('profiles').update({display_name: name}).eq('id', u.id); } catch (e) {}
+  return true;
+}
+function guestGate() {
+  if (ACC.member) return Promise.resolve(true);
+  if (ACC.user && guestName()) return Promise.resolve(true);
+  return new Promise(res => {
+    const d = document.createElement('div'); d.className = 'gg-wrap';
+    d.innerHTML = `<form class="gg" role="dialog" aria-modal="true" aria-labelledby="gg-h"><h2 class="h2" id="gg-h">What's your name?</h2><p class="pk-meta">You don't need an account to vote. Your name goes with your picks and votes.</p><input class="ctl" name="n" maxlength="24" required autocomplete="nickname" placeholder="Your name" value="${esc(guestName())}"><p class="pk-meta gg-msg"></p><div class="gg-b"><button type="submit" class="nw-go">Vote</button><button type="button" class="inl" data-gg="cancel">Cancel</button></div><p class="pk-meta">Have Discord? <button type="button" class="inl" data-gg="discord">Sign in instead</button> to bet, collect cards and get on the leaderboards.</p></form>`;
+    document.body.appendChild(d); const f = d.querySelector('form'), inp = f.querySelector('input'); setTimeout(() => inp.focus(), 50);
+    const done = v => { d.remove(); res(v); };
+    d.addEventListener('click', e => { const b = e.target.closest('[data-gg]'); if (e.target === d || (b && b.dataset.gg === 'cancel')) done(false); else if (b && b.dataset.gg === 'discord') { done(false); openSheet('account', 'me'); } });
+    f.addEventListener('submit', async e => { e.preventDefault(); const n = inp.value.trim().replace(/\s+/g, ' ').slice(0, 24); if (n.length < 2) { f.querySelector('.gg-msg').textContent = 'Type at least 2 letters.'; return; }
+      f.querySelector('[type=submit]').disabled = true; done(await guestSave(n)); });
+  });
+}
 async function ensureUser() {
   if (ACC.user) return ACC.user;
   try { const {data, error} = await ACC.sb.auth.signInAnonymously(); if (error || !data || !data.user) { openSheet('account', 'me'); return null; } ACC.user = data.user; ACC.member = false; return ACC.user; } catch (e) { openSheet('account', 'me'); return null; }
@@ -11057,7 +11082,7 @@ async function accHydrate(root) {
   gpfHydrate(root); gpbHydrate(root);
   const slots = [...root.querySelectorAll('[data-pick]')]; if (!slots.length) return;
   const ids = slots.map(s => s.dataset.pick);
-  const [{data: cnt}, mine] = await Promise.all([ACC.sb.from('pick_counts').select('*').in('fight_id', ids), ACC.member ? ACC.sb.from('picks').select('fight_id,pick').eq('user_id', ACC.user.id).in('fight_id', ids) : Promise.resolve({data: []})]);
+  const [{data: cnt}, mine] = await Promise.all([ACC.sb.from('pick_counts').select('*').in('fight_id', ids), ACC.user ? ACC.sb.from('picks').select('fight_id,pick').eq('user_id', ACC.user.id).in('fight_id', ids) : Promise.resolve({data: []})]);
   const C = {}; (cnt || []).forEach(r => { (C[r.fight_id] = C[r.fight_id] || {})[r.pick] = r.n; });
   const M = {}; ((mine && mine.data) || []).forEach(r => { M[r.fight_id] = r.pick; });
   slots.forEach(el => pickRender(el, X.get(el.dataset.pick), C[el.dataset.pick] || {}, M[el.dataset.pick]));
@@ -11069,10 +11094,10 @@ function pickRender(el, x, c, my) {
   const pc = i => tot ? Math.round((c[i] || 0) / tot * 100) : 0;
   el.innerHTML = `<div class="pk-opts">${ids.map(i => `<button type="button" class="pk-b${my === i ? ' on' : ''}${x.res === 'Win' && x.w === i ? ' won' : ''}" data-pk="${x.t}:${i}" ${lock ? 'disabled' : ''}><span class="pk-n">${esc(fname(i))}</span><span class="pk-bar"><i style="width:${pc(i)}%"></i></span><span class="pk-p">${tot ? pc(i) + '%' : '–'}</span></button>`).join('')}</div>
   ${x.res === 'Win' && tot >= 3 && pc(x.w) <= 35 ? `<p class="pk-upset">🚨 Upset! Only ${pc(x.w)}% of fans picked ${esc(fname(x.w))}.${my === x.w ? ' You called it.' : ''}</p>` : x.res === 'Win' && my ? `<p class="pk-res ${my === x.w ? 'ok' : 'no'}">${my === x.w ? '✓ You got it right' : '✗ You picked ' + esc(fname(my))} · ${pc(x.w)}% of fans picked ${esc(fname(x.w))}</p>` : ''}
-  <p class="pk-meta">${tot ? `${tot} fan pick${tot === 1 ? '' : 's'}` : 'No picks yet'}${lock ? ' · picks are locked' : (!ACC.member ? ' · <button type="button" class="inl" data-act="account">sign in with Discord to pick</button>' : my ? ' · you picked ' + esc(fname(my)) : ' · tap a fighter to pick')}</p>`;
+  <p class="pk-meta">${tot ? `${tot} fan pick${tot === 1 ? '' : 's'}` : 'No picks yet'}${lock ? ' · picks are locked' : (my ? ' · you picked ' + esc(fname(my)) : ' · tap a fighter to pick')}</p>`;
 }
 async function pickSet(t, who) {
-  if (!ACC.member) { openSheet('account', 'me'); return; }
+  if (!(await guestGate())) return;
   const x = X.get(t); if (pickLocked(x) || pickNotYet(x)) return;
   const {error} = await ACC.sb.from('picks').upsert({user_id: ACC.user.id, fight_id: t, pick: who, updated_at: new Date().toISOString()}, {onConflict: 'user_id,fight_id'});
   if (!error) accHydrate(sheet.hidden ? document : body);
@@ -11159,7 +11184,7 @@ function pollsSec(list, title, lede) { list = list.filter(Boolean); return list.
 async function pollHydrate(root) {
   const els = [...root.querySelectorAll('[data-poll]')]; if (!els.length) return;
   const ids = els.map(e => e.dataset.poll);
-  const [{data: cnt}, mine] = await Promise.all([ACC.sb.from('poll_counts').select('*').in('poll_id', ids), ACC.member ? ACC.sb.from('poll_votes').select('poll_id,choice').eq('user_id', ACC.user.id).in('poll_id', ids) : Promise.resolve({data: []})]);
+  const [{data: cnt}, mine] = await Promise.all([ACC.sb.from('poll_counts').select('*').in('poll_id', ids), ACC.user ? ACC.sb.from('poll_votes').select('poll_id,choice').eq('user_id', ACC.user.id).in('poll_id', ids) : Promise.resolve({data: []})]);
   const C = {}; (cnt || []).forEach(r => { (C[r.poll_id] = C[r.poll_id] || {})[r.choice] = r.n; });
   const M = {}; ((mine && mine.data) || []).forEach(r => { M[r.poll_id] = r.choice; });
   els.forEach(el => pollRender(el, POLLS.get(el.dataset.poll), C[el.dataset.poll] || {}, M[el.dataset.poll]));
@@ -11168,12 +11193,12 @@ function pollRender(el, p, c, my) {
   if (!p) return;
   const body = el.querySelector('.poll-body'), tot = p.opts.reduce((s, o) => s + (c[o.v] || 0), 0), closed = p.closes && Date.now() > p.closes;
   const pc = v => tot ? Math.round((c[v] || 0) / tot * 100) : 0, top = Math.max(0, ...p.opts.map(o => c[o.v] || 0));
-  const show = closed || my || !ACC.member;
+  const show = closed || my;
   body.innerHTML = `<div class="poll-opts">${p.opts.map(o => `<button type="button" class="poll-o${show ? '' : ' nores'}${my === o.v ? ' on' : ''}${closed && tot && (c[o.v] || 0) === top ? ' win' : ''}" data-pv="${esc(p.id)}|${esc(o.v)}" ${closed ? 'disabled' : ''}><span class="poll-l"><b>${esc(o.l)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</span>${show ? `<span class="pk-bar"><i style="width:${pc(o.v)}%"></i></span><span class="pk-p">${tot ? pc(o.v) + '%' : '–'}</span>` : ''}</button>`).join('')}</div>
-  <p class="pk-meta">${tot} vote${tot === 1 ? '' : 's'}${closed ? ' · voting closed' : (!ACC.member ? ' · <button type="button" class="inl" data-act="account">sign in with Discord to vote</button>' : my ? ' · you can change your vote until it closes' : ' · tap to vote, results show after you vote')}${p.note && !closed ? ' · ' + esc(p.note) : ''}</p>`;
+  <p class="pk-meta">${tot} vote${tot === 1 ? '' : 's'}${closed ? ' · voting closed' : (my ? ' · you can change your vote until it closes' : ' · tap to vote, results show after you vote')}${p.note && !closed ? ' · ' + esc(p.note) : ''}</p>`;
 }
 async function pollVote(pid, v) {
-  if (!ACC.member) { openSheet('account', 'me'); return; }
+  if (!(await guestGate())) return;
   const p = POLLS.get(pid); if (!p || (p.closes && Date.now() > p.closes)) return;
   const {error} = await ACC.sb.from('poll_votes').upsert({user_id: ACC.user.id, poll_id: pid, choice: v, updated_at: new Date().toISOString()}, {onConflict: 'user_id,poll_id'});
   if (!error) { const root = sheet.hidden ? document : body; pollHydrate(root); }
@@ -11227,13 +11252,13 @@ function sheetBallot() {
   return `<div class="page-h"><p class="eyebrow">${RACE_Y} WAM Awards · fan ballot</p><h1 class="h1">Rank the nominees</h1><p class="lede">In every category, put the nominees in order from <b>most deserved</b> to <b>least deserved</b> with the arrows. Your whole order counts: the higher you rank someone, the more points they get. When voting ends, <b>the top 4 overall in each category are the ones considered for the award</b>, and the rest are honorable mentions. You can change your ballot until it closes when the show starts on Jan 7.${!awardVoteOpen() ? ' <b>🔒 Only you can see this until Dec 31.</b>' : ''}</p></div>
   ${balCats().map(([k, name]) => balCatHtml(k, name, D)).join('')}
   <div class="bl-save acct-only" hidden><button type="button" class="nw-go" data-blsave ${balClosed() ? 'disabled' : ''}>${balClosed() ? 'Voting is closed' : 'Save my ballot'}</button><p class="pk-meta" id="bl-msg"></p></div>
-  <p class="pk-meta bl-guest">Sign in with Discord to save your ballot. <button type="button" class="inl" data-act="account">Sign in</button></p>`;
+  <p class="pk-meta bl-guest">No account needed. Just type your name when you save. Or <button type="button" class="inl" data-act="account">sign in with Discord</button>.</p>`;
 }
 async function ballotHydrate(root) {
   if (!root.querySelector('[data-blcat]') || !ACC.sb) return;
-  const g = root.querySelector('.bl-guest'); if (g) g.hidden = !!ACC.member;
+  const g = root.querySelector('.bl-guest'); if (g) g.hidden = !!ACC.member || !!(ACC.user && guestName());
   const cats = balCats(), ids = cats.map(([k]) => balPid(k));
-  if (ACC.member && !BAL.loaded) { const {data} = await ACC.sb.from('poll_votes').select('poll_id,choice').eq('user_id', ACC.user.id).in('poll_id', ids); BAL.loaded = true;
+  if (ACC.user && !BAL.loaded) { const {data} = await ACC.sb.from('poll_votes').select('poll_id,choice').eq('user_id', ACC.user.id).in('poll_id', ids); BAL.loaded = true;
     (data || []).forEach(r => { const k = r.poll_id.replace(`ballot-${RACE_Y}-`, ''), want = nomsFor(k) || [], got = String(r.choice || '').split(',').filter(v => want.includes(v)); BAL.order[k] = got.concat(want.filter(v => !got.includes(v))); BAL.saved = true; });
     if (BAL.saved) { const b = root.closest ? root : document; const D = raceData(); cats.forEach(([k, name]) => { const s = (root.querySelector ? root : document).querySelector(`[data-blcat="${k}"]`); if (s) s.outerHTML = balCatHtml(k, name, D); }); } }
   if (!(BAL.saved || balClosed())) return;
@@ -11250,7 +11275,7 @@ document.addEventListener('click', async ev => {
   const mv = ev.target.closest && ev.target.closest('[data-blmv]');
   if (mv && !mv.disabled) { const [k, i, d] = mv.dataset.blmv.split('|'), L = balOrder(k), a = +i, b = a + +d; if (b < 0 || b >= L.length) return; [L[a], L[b]] = [L[b], L[a]]; balRerender(k); const m = $('#bl-msg'); if (m) m.textContent = 'Unsaved changes'; return; }
   const sv = ev.target.closest && ev.target.closest('[data-blsave]');
-  if (sv && !sv.disabled) { if (!ACC.member) { openSheet('account', 'me'); return; } if (balClosed()) return; sv.disabled = true;
+  if (sv && !sv.disabled) { if (!(await guestGate())) return; if (balClosed()) return; sv.disabled = true;
     const now = new Date().toISOString(), rows = balCats().map(([k]) => ({user_id: ACC.user.id, poll_id: balPid(k), choice: balOrder(k).join(','), updated_at: now}));
     const {error} = await ACC.sb.from('poll_votes').upsert(rows, {onConflict: 'user_id,poll_id'}); sv.disabled = false;
     const m = $('#bl-msg'); if (m) m.textContent = error ? 'Couldn\'t save your ballot. Try again.' : 'Ballot saved ✓ You can change it until the show starts Jan 7.';
