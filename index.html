@@ -924,6 +924,11 @@ button{font:inherit;color:inherit}
 
 .acct-btn{gap:8px}.acct-btn img{width:22px;height:22px;border-radius:50%;object-fit:cover}.acct-btn span:last-child{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acct-dot{width:20px;height:20px;border-radius:50%;background:var(--gold-hi);display:inline-block;flex:none}
+.acct-google{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.arc-btn.go.acct-google{--tint:#3c4043}
+.acct-or{display:flex;align-items:center;gap:10px;margin:2px 0;color:var(--ink-3);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.acct-or::before,.acct-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.acct-pw{margin-top:0}.acct-pw-seg{display:flex}.acct-pw-seg button{flex:1}
+.av-edit{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:6px 0 4px}.av-edit .acct-av,.av-edit .acct-dot{width:64px;height:64px;border-radius:50%;object-fit:cover}.av-btns{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.av-up{cursor:pointer}.av-edit .pk-meta{flex-basis:100%;margin:0}
 .acct-box{display:grid;gap:12px;max-width:420px}.acct-discord{background:#5865f2!important;border-color:#5865f2!important;color:#fff!important}
 .acct-or{margin:0;color:var(--ink-3);font-size:13px;text-align:center}.acct-mail{display:flex;gap:8px;flex-wrap:wrap}.acct-mail input{flex:1 1 200px;min-width:0}
 .acct-me{display:flex;gap:12px;align-items:center}.acct-me small{display:block;color:var(--ink-3)}.acct-av{width:56px;height:56px;border-radius:50%;object-fit:cover}
@@ -10954,6 +10959,19 @@ async function discordSync() {
 }
 /* a Discord picture that changed since it was saved stops loading: show the plain dot instead of a broken image */
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && /discordapp\.(com|net)/.test(t.src || '') && !t.dataset.dead) { t.dataset.dead = '1'; const d = document.createElement('span'); d.className = 'acct-dot ' + (t.className || ''); t.replaceWith(d); } }, true);
+const PW_ON = false; // flip on once "Confirm email" is off in Supabase
+const GOOGLE_ON = false; // flip on once Google sign-in is set up in Supabase
+const accVia = () => { const a = (ACC.user && ACC.user.app_metadata) || {}, ps = a.providers || [a.provider]; return ps.includes('discord') ? 'Discord' : ps.includes('google') ? 'Google' : 'a username'; };
+/* profile picture: upload a photo (shrunk on the phone to a small square), use a fighter photo, or the Discord/Google one */
+async function avSave(url) { const m = $('#av-msg'); const {error} = await ACC.sb.from('profiles').update({avatar_url: url}).eq('id', ACC.user.id);
+  if (m) m.textContent = error ? 'Couldn\'t save that picture. Try a different one.' : 'Picture saved ✓';
+  if (!error) { ACC.prof = Object.assign({}, ACC.prof, {avatar_url: url}); PROF.set(ACC.user.id, Object.assign({}, PROF.get(ACC.user.id) || {}, ACC.prof)); const pv = $('#av-prev'); if (pv) pv.innerHTML = url ? `<img class="acct-av" src="${esc(url)}" alt="">` : '<span class="acct-dot big"></span>'; const b = $('.acct-btn img'); if (b && url) b.src = url; } }
+function avShrink(file) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+  const S = 192, c = document.createElement('canvas'); c.width = c.height = S; const k = Math.min(im.naturalWidth, im.naturalHeight), x = (im.naturalWidth - k) / 2, y = (im.naturalHeight - k) / 2;
+  c.getContext('2d').drawImage(im, x, y, k, k, 0, 0, S, S); res(c.toDataURL('image/jpeg', .82)); }; im.src = fr.result; }; fr.readAsDataURL(file); }); }
+document.addEventListener('change', async ev => { const i = ev.target.closest('#av-file'); if (!i || !i.files || !i.files[0]) return; const m = $('#av-msg');
+  if (!/^image\//.test(i.files[0].type)) { if (m) m.textContent = 'That file isn\'t a picture.'; return; } if (m) m.textContent = 'Uploading…';
+  try { await avSave(await avShrink(i.files[0])); } catch (e) { if (m) m.textContent = 'Couldn\'t read that picture. Try a JPG or PNG.'; } i.value = ''; });
 const accName = () => (ACC.prof && ACC.prof.display_name) || (ACC.user && ((ACC.user.user_metadata || {}).full_name || (ACC.user.email || '').split('@')[0])) || 'Fan';
 /* ---- display settings: appearance, text size, reduce motion (saved on this device) ---- */
 const DISP_KEY = 'wam.display';
@@ -10994,7 +11012,7 @@ function sheetSettings() {
   const favOpts = mem ? `<option value="">No favorite</option>` + DB.fighters.filter(isActive).slice().sort((a, b) => a.name.localeCompare(b.name)).map(f => `<option value="${f.id}" ${p.fav_fighter === f.id ? 'selected' : ''}>${esc(f.name)}</option>`).join('') : '';
   const seg = (k, opts) => `<div class="seg disp-seg" role="group">${opts.map(([v, l]) => `<button type="button" data-disp="${k}:${v}" aria-pressed="${o[k] === v}">${l}</button>`).join('')}</div>`;
   return `<div class="page-h"><p class="eyebrow">${mem ? 'Your account and this device' : 'This device'}</p><h2 class="h1 sm" id="sheet-title">Settings</h2></div>
-  ${mem ? `  <section class="sec"><h3 class="h3">Profile</h3><p class="idline">Changed your name or picture on Discord? <button type="button" class="inl" data-acc="dsync">Update from Discord</button></p><form class="acct-form" data-accform="profile"><label>Display name<input class="ctl" name="dn" maxlength="32" minlength="2" required value="${esc(p.display_name || accName())}"></label>
+  ${mem ? `  <section class="sec"><h3 class="h3">Profile</h3>${accVia() === 'Discord' ? '<p class="idline">Changed your name or picture on Discord? <button type="button" class="inl" data-acc="dsync">Update from Discord</button></p>' : ''}<div class="av-edit"><span id="av-prev">${p.avatar_url ? `<img class="acct-av" src="${esc(p.avatar_url)}" alt="">` : '<span class="acct-dot big"></span>'}</span><div class="av-btns"><label class="chip cmp-btn av-up">📷 Upload a picture<input type="file" id="av-file" accept="image/*" hidden></label>${p.fav_fighter ? '<button type="button" class="chip cmp-btn" data-acc="avfav">🥊 Use my favorite fighter</button>' : ''}${accVia() !== 'a username' ? `<button type="button" class="chip cmp-btn" data-acc="avsrc">↩︎ Use my ${accVia()} picture</button>` : ''}${p.avatar_url ? '<button type="button" class="chip cmp-btn" data-acc="avdel">Remove</button>' : ''}</div><p class="pk-meta" id="av-msg"></p></div><form class="acct-form" data-accform="profile"><label>Display name<input class="ctl" name="dn" maxlength="32" minlength="2" required value="${esc(p.display_name || accName())}"></label>
   <label>Favorite fighter<select class="ctl" name="fav">${favOpts}</select></label><fieldset class="acct-colors"><legend>Profile background</legend><div class="sw-row">${PROFILE_COLORS.map(([c, n]) => `<label class="sw" title="${n}"><input type="radio" name="bg" value="${c}" ${(p.bg_color || '') === c ? 'checked' : ''}><span style="--sw:${c || 'var(--surface)'}">${c ? '' : '✕'}</span></label>`).join('')}<label class="sw sw-custom" title="Pick any color"><input type="radio" name="bg" value="custom" ${p.bg_color && !PROFILE_COLORS.some(x => x[0] === p.bg_color) ? 'checked' : ''}><input type="color" name="bgc" value="${esc(p.bg_color && /^#[0-9a-f]{6}$/i.test(p.bg_color) ? p.bg_color : '#b3261e')}" aria-label="Custom color"></label></div></fieldset><label>About you<textarea class="ctl" name="bio" maxlength="280" rows="3" placeholder="Who you root for, how long you've watched, your hottest take…">${esc(p.bio || '')}</textarea></label><button type="submit" class="arc-btn go">Save</button><p class="idline" id="acct-msg"></p></form></section>
   <section class="sec"><h3 class="h3">Notifications &amp; haptics</h3><div id="acct-push"><div class="skel" aria-label="Loading"><i></i><i></i><i></i></div></div></section>` : ''}
   <h3 class="h2 set-h">Display</h3><p class="idline set-sub">Saved on this device.</p>
@@ -11034,16 +11052,22 @@ function sheetAccount() { return `<div class="page-h"><p class="eyebrow">WAM fan
 async function accRenderAccount(root) {
   if (!ACC.on) { root.innerHTML = '<p class="empty">Accounts aren\'t switched on yet.</p>'; return; }
   if (!ACC.member) {
-    root.innerHTML = `<p class="lede">Accounts are optional: the whole site is free to browse. Sign in with Discord to pick fight winners, vote in polls, save favorite fighters, cards and fights, climb the pick'em standings, earn badges, comment, follow fans and join leagues.</p>
+    root.innerHTML = `<p class="lede">Accounts are optional: the whole site is free to browse. You can pick fights and vote with just a name. Make an account with Discord, Google or a username to bet, collect cards, save favorite fighters, cards and fights, climb the pick'em standings, earn badges, comment, follow fans and join leagues.</p>
     <div class="acct-box"><label class="acct-agree"><input type="checkbox" id="acct-age"> <span>I'm 13 or older and I agree to the <button type="button" class="inl" data-open="privacy:p">privacy policy and community rules</button>.</span></label>
-    <button type="button" class="arc-btn go acct-discord" data-acc="discord" disabled>Continue with Discord</button>
-    <p class="idline" id="acct-msg">Accounts use Discord sign-in. No password needed, and signing in creates your account the first time.</p></div>`;
+    <button type="button" class="arc-btn go acct-discord acct-gate" data-acc="discord" disabled>Continue with Discord</button>
+    ${GOOGLE_ON ? `<button type="button" class="arc-btn go acct-google acct-gate" data-acc="google" disabled><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button>` : ''}
+    ${PW_ON ? `<p class="acct-or"><span>or use a username</span></p>
+    <form class="acct-form acct-pw" data-accform="pw" data-mode="up"><div class="seg acct-pw-seg" role="group"><button type="button" data-pwmode="up" aria-pressed="true">Make an account</button><button type="button" data-pwmode="in" aria-pressed="false">Log in</button></div>
+    <label>Username<input class="ctl" name="u" maxlength="20" minlength="3" required autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_.]{3,20}" placeholder="letters, numbers, _ or ."></label>
+    <label>Password<input class="ctl" name="pw" type="password" minlength="6" maxlength="72" required autocomplete="new-password"></label>
+    <button type="submit" class="arc-btn go acct-gate" disabled>Make my account</button></form>` : ''}
+    <p class="idline" id="acct-msg">Signing in with Discord or Google creates your account the first time. ${PW_ON ? 'With a username, write your password down: there\'s no email to reset it.' : ''}</p></div>`;
     return;
   }
   const p = ACC.prof || {};
   { const st = document.getElementById('sheet-title'); if (st && st.closest('#sheet') && root.closest('#sheet')) st.textContent = accName(); }
   const favOpts = `<option value="">No favorite</option>` + DB.fighters.filter(isActive).slice().sort((a, b) => a.name.localeCompare(b.name)).map(f => `<option value="${f.id}" ${p.fav_fighter === f.id ? 'selected' : ''}>${esc(f.name)}</option>`).join('');
-  root.innerHTML = `${p.accepted_at ? '' : `<div class="callout acct-terms">Please confirm you're 13 or older and agree to the <button type="button" class="inl" data-open="privacy:p">privacy policy and community rules</button>. <button type="button" class="chip cmp-btn" data-agree>I agree</button></div>`}<div class="acct-me">${p.avatar_url ? `<img class="acct-av" src="${esc(p.avatar_url)}" alt="">` : ''}<div><b>${esc(accName())}</b><small>Signed in with Discord</small></div></div><div id="acct-badges"></div>
+  root.innerHTML = `${p.accepted_at ? '' : `<div class="callout acct-terms">Please confirm you're 13 or older and agree to the <button type="button" class="inl" data-open="privacy:p">privacy policy and community rules</button>. <button type="button" class="chip cmp-btn" data-agree>I agree</button></div>`}<div class="acct-me">${p.avatar_url ? `<img class="acct-av" src="${esc(p.avatar_url)}" alt="">` : ''}<div><b>${esc(accName())}</b><small>Signed in with ${accVia()}</small></div></div><div id="acct-badges"></div>
   <div class="chips acct-quick"><button type="button" class="chip cmp-btn" data-open="fan:${ACC.user.id}">👤 My public profile</button><button type="button" class="chip cmp-btn" data-open="settings:">⚙️ Settings</button></div>
   <section class="sec"><h3 class="h3">Your picks</h3><div id="acct-picks"><div class="skel" aria-label="Loading"><i></i><i></i><i></i></div></div></section>
   <section class="sec"><h3 class="h3">Your favorites</h3><div id="acct-favs"><div class="skel" aria-label="Loading"><i></i><i></i><i></i></div></div></section>
@@ -11117,11 +11141,31 @@ async function accAction(el) {
   if (k === 'discord') { try { localStorage.setItem('wam.agree', '1'); } catch (e) {}
     if (ACC.user && ACC.user.is_anonymous && ACC.sb.auth.linkIdentity) { const {error} = await ACC.sb.auth.linkIdentity({provider: 'discord', options: {redirectTo: location.origin + '/'}}); if (!error) return; }
     await ACC.sb.auth.signInWithOAuth({provider: 'discord', options: {redirectTo: location.origin + '/'}}); return; }
+  if (k === 'google') { try { localStorage.setItem('wam.agree', '1'); } catch (e) {}
+    if (ACC.user && ACC.user.is_anonymous && ACC.sb.auth.linkIdentity) { const {error} = await ACC.sb.auth.linkIdentity({provider: 'google', options: {redirectTo: location.origin + '/'}}); if (!error) return; }
+    const {error} = await ACC.sb.auth.signInWithOAuth({provider: 'google', options: {redirectTo: location.origin + '/'}}); if (error) { const m = $('#acct-msg'); if (m) m.textContent = 'Google sign-in isn\'t switched on yet. Try Discord or a username.'; } return; }
+  if (k === 'avdel' || k === 'avfav' || k === 'avsrc') { const p = ACC.prof || {}, md = ACC.user.user_metadata || {};
+    const url = k === 'avdel' ? null : k === 'avfav' ? (p.fav_fighter ? `images/${p.fav_fighter}.jpg` : null) : (md.avatar_url || md.picture || null);
+    if (k === 'avfav' && !url) { const m = $('#av-msg'); if (m) m.textContent = 'Pick a favorite fighter below and save first.'; return; }
+    return avSave(url); }
   if (k === 'dsync') { try { sessionStorage.setItem('wam.dsync', '1'); } catch (_) {} await ACC.sb.auth.signInWithOAuth({provider: 'discord', options: {redirectTo: location.origin + '/'}}); return; } // a quick Discord sign-in brings back their current name and picture
   if (k === 'signout') { await ACC.sb.auth.signOut(); closeSheet(); }
 }
 async function accSubmit(form) {
   const msg = form.parentElement.querySelector('#acct-msg') || $('#acct-msg');
+  if (form.dataset.accform === 'pw') {
+    const u = form.u.value.trim().toLowerCase(), pw = form.pw.value, up = form.dataset.mode === 'up', btn = form.querySelector('[type=submit]');
+    if (!/^[a-z0-9_.]{3,20}$/.test(u)) { if (msg) msg.textContent = 'Usernames are 3 to 20 letters, numbers, _ or .'; return; }
+    try { localStorage.setItem('wam.agree', '1'); } catch (e) {}
+    btn.disabled = true; if (msg) msg.textContent = up ? 'Making your account…' : 'Logging in…';
+    const email = `${u}@fans.warriorsadmortem.com`;
+    const r = up ? await ACC.sb.auth.signUp({email, password: pw, options: {data: {full_name: u, user_name: u}}}) : await ACC.sb.auth.signInWithPassword({email, password: pw});
+    btn.disabled = false;
+    if (r.error) { const t = String(r.error.message || ''); if (msg) msg.textContent = /already|registered|exists/i.test(t) ? 'That username is taken. Pick another, or tap Log in.' : /invalid login/i.test(t) ? 'Wrong username or password.' : /password/i.test(t) ? 'Passwords need at least 6 characters.' : 'Couldn\'t do that right now. Try again in a minute.'; return; }
+    if (up && !(r.data && r.data.session)) { if (msg) msg.textContent = 'Your account was made, but it needs email confirmation turned off before you can log in. Tell Plum.'; return; }
+    if (up && r.data.user) { try { await ACC.sb.from('profiles').update({display_name: u}).eq('id', r.data.user.id); } catch (e) {} }
+    closeSheet(); return;
+  }
   if (form.dataset.accform === 'mail') {
     const email = form.querySelector('input').value.trim();
     const {error} = await ACC.sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/'}});
@@ -11933,7 +11977,9 @@ document.addEventListener('click', ev => {
   const dl = t.closest('[data-delacct]'); if (dl) { deleteAccount(dl); return; }
   const ag = t.closest('[data-agree]'); if (ag) { try { localStorage.setItem('wam.agree', '1'); } catch (e) {} acceptTerms().then(() => accRenderAccount($('#acct-root'))); }
 });
-document.addEventListener('change', ev => { const c = ev.target.closest('#acct-age'); if (c) { const b = $('.acct-discord'); if (b) b.disabled = !c.checked; } });
+document.addEventListener('change', ev => { const c = ev.target.closest('#acct-age'); if (c) document.querySelectorAll('.acct-gate').forEach(b => { b.disabled = !c.checked; }); });
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-pwmode]'); if (!b) return; const f = b.closest('form'), up = b.dataset.pwmode === 'up'; f.dataset.mode = up ? 'up' : 'in';
+  f.querySelectorAll('[data-pwmode]').forEach(x => x.setAttribute('aria-pressed', x === b)); f.querySelector('[type=submit]').textContent = up ? 'Make my account' : 'Log in'; f.pw.autocomplete = up ? 'new-password' : 'current-password'; });
 document.addEventListener('submit', ev => { const f = ev.target.closest('[data-pollform]'); if (f) { ev.preventDefault(); pollCreate(f); } });
 
 /* ---------- Mortem Cards: shop, Purse and collection ---------- */
