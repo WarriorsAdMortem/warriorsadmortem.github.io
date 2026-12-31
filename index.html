@@ -2939,7 +2939,7 @@ html.retro .mag-val .up{color:#007a00!important}
 .ah-hint{color:#7a5a3a}
 
 .efo{margin-top:4px}
-.bl-vid{grid-column:1/-1;display:block;position:relative;aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:#000;margin-top:4px}.bl-vid canvas{width:100%;height:100%;display:block}.bl-vid i{position:absolute;left:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;font-style:normal;color:#fadbad;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:99px}
+.bl-vid{grid-column:1/-1;display:block;position:relative;aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:#000;margin-top:4px}.bl-vid canvas{width:100%;height:100%;display:block}.bl-pic img{width:100%;height:100%;object-fit:cover;display:block}.bl-vid i{position:absolute;left:8px;bottom:6px;font:600 11px/1 system-ui,sans-serif;font-style:normal;color:#fadbad;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:99px}
 .efo-track{position:relative;height:calc(min(56.25vw, 420px) + 55vh)}
 .efo-stage{position:sticky;top:64px;aspect-ratio:16/9;max-height:420px;width:100%;border-radius:18px;overflow:hidden;background:#000}
 .efo-stage canvas{width:100%;height:100%;display:block}
@@ -10290,7 +10290,7 @@ function raceHtml() {
     const nom = nomsFor(k);
     const L = nom && nom.length ? nom.map(v => X.get(v) ? {fight: X.get(v), nom: nomLabel(k, X.get(v)), line: (k === 'ko' || k === 'sub') ? `${nomFight(X.get(v))} · ${evShort(X.get(v).ev)} · ${how(X.get(v))}` : `${evShort(X.get(v).ev)} · ${how(X.get(v))}`} : F.get(v) ? {id: v, line: (D[k].find(o => o.id === v && !o.fight) || {}).line || ''} : {ev: v, line: nomEvLine(v)}) : D[k].slice(0, 5);
     const rows = L.map((o, i) => `<button type="button" class="row-btn aw-row race-row${i === 0 ? ' win' : ''}" data-open="${target(o)}"><span class="race-n">${i + 1}</span>${lead(o, k)}<span class="aw-main"><b>${esc(title(o))}</b><small>${esc(o.line)}</small></span>${i === 0 ? chip('Leading', 'gold') : ''}</button>`).join('');
-    if (nom && nom.length) return `<section class="award race"><p class="eyebrow">${RACE_Y} nominees</p><h2 class="h2">${esc(name)}</h2>${RACE_HOW[k] ? `<p class="lede">${esc(RACE_HOW[k])}</p>` : ''}<div class="list">${L.map(o => `<button type="button" class="row-btn aw-row race-row" data-open="${target(o)}"><span class="race-n">★</span>${lead(o, k)}<span class="aw-main"><b>${esc(o.nom || title(o))}</b><small>${esc(o.line)}</small></span>${o.fight ? loopHtml(o.fight.t) : ''}</button>`).join('')}</div><p class="lede">Official nominees. Rank them on the fan ballot.</p></section>`;
+    if (nom && nom.length) return `<section class="award race"><p class="eyebrow">${RACE_Y} nominees</p><h2 class="h2">${esc(name)}</h2>${RACE_HOW[k] ? `<p class="lede">${esc(RACE_HOW[k])}</p>` : ''}<div class="list">${L.map(o => `<button type="button" class="row-btn aw-row race-row" data-open="${target(o)}"><span class="race-n">★</span>${lead(o, k)}<span class="aw-main"><b>${esc(o.nom || title(o))}</b><small>${esc(o.line)}</small></span>${o.fight ? nomMedia(k, o.fight) : ''}</button>`).join('')}</div><p class="lede">Official nominees. Rank them on the fan ballot.</p></section>`;
     return `<section class="award race"><p class="eyebrow">${RACE_Y} race</p><h2 class="h2">${esc(name)}</h2><div class="list">${rows || '<p class="empty">No contenders yet.</p>'}</div></section>`;
   }).join('');
   const last = DB.events.filter(e => e.status === 'Completed').pop();
@@ -11205,7 +11205,7 @@ function balItem(k, v, i, D) {
     desc = `${e.date ? esc(new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'})) + ' · ' : ''}${fs.length} fights · ${fin} by finish · ${fs.filter(y => y.title).length} title fight${fs.filter(y => y.title).length === 1 ? '' : 's'}<ol class="bl-card">${fs.slice().reverse().map(balFightLine).join('')}</ol>`;
   } else if (f) { lead = av(v, 'md'); title = fname(v); desc = esc(((D[k] || []).find(o => o.id === v && !o.fight) || {}).line || ''); }
   const n = BAL.order[k].length, lock = balClosed();
-  return `<li class="bl-it"><span class="bl-n">${i + 1}</span>${lead}<span class="bl-main"><b>${esc(title)}</b><small>${desc}</small></span><span class="bl-mv">${lock ? '' : `<button type="button" data-blmv="${k}|${i}|-1" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" data-blmv="${k}|${i}|1" aria-label="Move down" ${i === n - 1 ? 'disabled' : ''}>▼</button>`}</span>${x ? loopHtml(x.t) : ''}</li>`;
+  return `<li class="bl-it"><span class="bl-n">${i + 1}</span>${lead}<span class="bl-main"><b>${esc(title)}</b><small>${desc}</small></span><span class="bl-mv">${lock ? '' : `<button type="button" data-blmv="${k}|${i}|-1" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" data-blmv="${k}|${i}|1" aria-label="Move down" ${i === n - 1 ? 'disabled' : ''}>▼</button>`}</span>${x ? nomMedia(k, x) : ''}</li>`;
 }
 function balCatHtml(k, name, D) {
   const L = balOrder(k);
@@ -14517,6 +14517,9 @@ function efoDraw(tr) {
 function efoAll() { EFO.tick = false; document.querySelectorAll('[data-efo]').forEach(efoDraw); }
 document.addEventListener('scroll', () => { if (!EFO.tick && document.querySelector('[data-efo]')) { EFO.tick = true; requestAnimationFrame(efoAll); } }, {capture: true, passive: true});
 new MutationObserver(() => { if (document.querySelector('[data-efo]')) requestAnimationFrame(efoAll); }).observe(document.body, {childList: true, subtree: true});
+/* Fight of the Year nominees show their photo; KO / Sub nominees play their finish */
+const nomMedia = (k, x) => { if (k !== 'fight') return loopHtml(x.t);
+  const g = (GAL[x.ev] || []).filter(y => y.fight === x.t).pop(); return g ? `<span class="bl-vid bl-pic"><img src="${esc(g.src || g.file)}" alt="${esc(g.cap || '')}" loading="lazy" decoding="async"></span>` : loopHtml(x.t); };
 /* nominee clips play on their own (looping) while on screen: no tap needed */
 const loopHtml = t => (DB.faceoffs || {})['ko-' + t] ? `<span class="bl-vid" data-loop="ko-${t}"><canvas></canvas><i>Slow-mo replay</i></span>` : '';
 const LOOP = new Map();
