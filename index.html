@@ -10971,9 +10971,7 @@ const FAKE_MAIL = '@fans.warriorsadmortem.com';
 /* keep offensive names off the site: guest names, usernames and display names */
 const BAD_IN = ['nigger','nigga','niggr','faggot','retard','tranny','fuck','shit','cunt','whore','bitch','pussy','asshole','motherf','rapist','molest','wetback','beaner','kike','chink','hitler','jizz','porn'];
 const BAD_TOK = ['dick','cock','cum','coon','spic','gook','dyke','twat','wank','rape','nazi','kkk','pedo','slut','penis','vagina','fag','nig','bastard','hoe'];
-function nameBad(n) { const lt = s => s.toLowerCase().replace(/[@4]/g, 'a').replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/3/g, 'e').replace(/[5$]/g, 's').replace(/7/g, 't');
-  const raw = String(n || ''), flat = lt(raw).replace(/[^a-z]/g, ''), toks = lt(raw.replace(/([a-z])([A-Z])/g, '$1 $2')).split(/[^a-z]+/).filter(Boolean);
-  return BAD_IN.some(w => flat.includes(w)) || toks.some(t => BAD_TOK.includes(t)); }
+function nameBad() { return false; } // name filter removed at Plum's request
 const NAME_BAD_MSG = 'Pick a different name. That one isn\'t allowed here.';
 const accLogin = () => { const e = (ACC.user && ACC.user.email) || ''; return e.endsWith(FAKE_MAIL) ? {user: e.slice(0, -FAKE_MAIL.length), email: ''} : {user: '', email: e}; }; // flip on once "Confirm email" is off in Supabase
 const GOOGLE_ON = false; // flip on once Google sign-in is set up in Supabase
