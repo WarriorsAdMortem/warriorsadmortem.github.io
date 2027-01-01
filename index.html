@@ -4220,12 +4220,25 @@ function fillEvents() {
   if (!rows.length) { $('#list').innerHTML = '<p class="empty">No events match. Clear the search or pick another year.</p>'; return; }
   const groups = [];
   rows.forEach(e => { const g = groups[groups.length - 1]; if (g && g.year === e.year) g.items.push(e); else groups.push({year:e.year, items:[e]}); });
+  const awFor = y => AWARD_SHOWS.filter(a => a.year === y && (!q || a.name.toLowerCase().includes(q) || 'awards'.includes(q)));
   $('#list').innerHTML = groups.map(g => {
     const promos = Array.from(new Set(g.items.map(e => e.promo))).join(' & ');
     const games = Array.from(new Set(g.items.map(e => e.game.replace('EA ', '')))).join(', ');
-    return `<h2 class="grp">${g.year} <small>${esc(promos)} · ${esc(games)}</small></h2>${st.view === 'list' ? `<div class="list">${g.items.map(erow).join('')}</div>` : `<div class="ev-grid${g.items.every(e => e.promo === 'GMMA') ? ' ev-wide' : ''}">${g.items.map(etile).join('')}</div>`}`;
+    return `<h2 class="grp">${g.year} <small>${esc(promos)} · ${esc(games)}</small></h2>${st.view === 'list' ? `<div class="list">${awFor(g.year).map(awShowRow).join('')}${g.items.map(erow).join('')}</div>` : `<div class="ev-grid${g.items.every(e => e.promo === 'GMMA') ? ' ev-wide' : ''}">${awFor(g.year).map(awShowTile).join('')}${g.items.map(etile).join('')}</div>`}`;
   }).join('');
   try { localStorage.setItem('wam.evview', st.view); } catch (_) {}
+}
+/* year-end award shows sit at the top of their season in Events (they're not cards, so no fights or stats) */
+const AWARD_SHOWS = [
+  {year: 2026, name: 'WAM 2026 Award Show', date: '2027-01-07', poster: 'art/awards26/poster.jpg', sub: 'Thu, Jan 7, 2027 · 8 PM ET'},
+  {year: 2025, name: 'WAM 2025 Award Show', poster: '', sub: 'Fighter of the Year: DTMD'}
+];
+const awShowUp = a => a.date && awTodayET() < a.date;
+function awShowTile(a) {
+  return `<button type="button" class="ev-tile aw-show${a.poster ? '' : ' noart'}" data-tab="awards"><span class="ev-pic">${a.poster ? `<img src="${esc(a.poster)}" alt="${esc(a.name)} poster" loading="lazy" decoding="async">` : `<b>🏆 ${esc(a.name)}</b>`}${awShowUp(a) ? '<i class="ev-up">Upcoming</i>' : ''}</span><span class="ev-cap"><b>${esc(a.name)}</b><small>${esc(a.sub)}</small></span></button>`;
+}
+function awShowRow(a) {
+  return `<button type="button" class="row-btn" data-tab="awards"><span class="aw-main"><b>🏆 ${esc(a.name)}</b><small>${esc(a.sub)}</small></span>${awShowUp(a) ? chip('Upcoming') : chip('Awards', 'gold')}</button>`;
 }
 /* poster tile for the Events grid */
 function etile(e) {
