@@ -4406,7 +4406,7 @@ function newsItems() {
   /* the site itself */
   (typeof UPDATES !== 'undefined' ? UPDATES : []).forEach((u, i) => { const ts = Date.parse(u.date) + 18 * 36e5 || 0;
     out.push({id: 'up-' + i, cat: 'site', ts, src: 'WAM Database · Site update', snap: 1, head: u.v === 'Fight week update' ? `What's new on the WAM Database: ${u.lede.replace(/\.$/, '')}` : `${u.v}: ${u.lede}`, dek: (u.groups || []).map(g => g[0]).join(' · '), img: 'images/news/' + (['event', 'cards', 'arcade', 'rankings', 'home', 'arcade'][i] || 'home') + '.jpg', open: '', tab: 'updates', pri: 6 - i, by: 'Patch notes', who: []}); });
-  (typeof MAG_ISSUES !== 'undefined' ? MAG_ISSUES : []).filter(m => m.from <= new Date().toISOString().slice(0, 10)).forEach(m => out.push({id: 'mag-' + m.id, cat: 'site', ts: Date.parse(m.from + 'T09:00:00'), src: 'WAM Monthly', head: `WAM Monthly ${m.label} is out`, dek: m.blurb + (magOpen(m) ? ` Read it by ${magLast(m)} for +50 Purse, a badge and a numbered cover card.` : ''), img: 'images/news/mag.jpg', snap: 1, href: `mag/${m.id}/`, pri: magOpen(m) ? 22 : 4, by: 'Search → Magazines', who: []}));
+  (typeof MAG_ISSUES !== 'undefined' ? MAG_ISSUES : []).filter(m => m.from <= magToday()).forEach(m => out.push({id: 'mag-' + m.id, cat: 'site', ts: Date.parse(m.from + 'T09:00:00'), src: 'WAM Monthly', head: `WAM Monthly ${m.label} is out`, dek: m.blurb + (magOpen(m) ? ` Read it by ${magLast(m)} for +50 Purse, a badge and a numbered cover card.` : ''), img: 'images/news/mag.jpg', snap: 1, href: `mag/${m.id}/`, pri: magOpen(m) ? 22 : 4, by: 'Search → Magazines', who: []}));
   { const ge = DB.events.find(e => e.gp && e.gp.bracket); if (ge) out.push({id: 'gpb-open', cat: 'site', ts: Date.parse('2026-12-06T13:30:00-07:00'), src: 'Grand Prix · New', head: 'The Grand Prix Bracket Challenge is open: pick every fight, win 5,000 Purse', dek: 'Free to play. Fill out all 15 fights before the first bell on Friday. The best bracket wins 5,000 Purse and the Bracket King badge.', img: 'images/news/gpb.jpg', snap: 1, open: 'event:' + ge.id, pri: 22}); }
   if (Object.keys(STK).length) out.push({id: 'stk-launch', cat: 'site', ts: Date.parse('2026-11-30T19:00:00'), src: 'WAM Stocks · New', head: 'WAM Stocks is live: buy and sell shares of any fighter with your Purse', dek: 'Wins push a price up, losses push it down, and every stock moves all day as fans trade. No spending limit.', img: 'images/news/stock1.jpg', snap: 1, tab: 'stocks', pri: 18, by: 'Search → Stocks', who: []});
   out.push({id: 'retro-launch', cat: 'site', ts: Date.parse('2026-11-28T19:00:00'), src: 'WAM Database · New setting', head: 'Retro mode turns the whole site into a 1999 website', dek: 'Chrome logo, yellow pages, square photos, 90s trading cards and a 90s magazine reader. Settings → Retro mode.', img: 'images/news/retro.jpg', snap: 1, tab: 'settings', pri: 7, by: 'Settings', who: []});
@@ -4423,7 +4423,7 @@ const nwTag = it => 'button type="button"', nwEnd = it => 'button';
 function nwBig(it) { return `<${nwTag(it)} class="nw-big" ${nwAttr(it)}>${nwThumb(it, 'nw-bimg')}<span class="nw-bb"><span class="nw-src">${esc(it.src)}</span><span class="nw-bh">${esc(it.head)}</span>${it.dek ? `<span class="nw-dek">${esc(it.dek)}</span>` : ''}<span class="nw-by"><span>${esc(it.by || nwDay(it.ts))}</span><i aria-hidden="true">•••</i></span></span></${nwEnd(it)}>`; }
 function nwRow(it) { return `<${nwTag(it)} class="nw-row" ${nwAttr(it)}><span class="nw-rt"><span class="nw-src">${esc(it.src)}</span><span class="nw-rh">${esc(it.head)}</span><span class="nw-by"><span>${esc(nwDay(it.ts))}${it.by ? ' · ' + esc(it.by) : ''}</span><i aria-hidden="true">•••</i></span></span>${nwThumb(it, 'nw-rimg')}</${nwEnd(it)}>`; }
 function viewNews() {
-  const d = new Date().toLocaleDateString('en-US', {month: 'long', day: 'numeric'}), mag = (typeof MAG_ISSUES !== 'undefined' ? MAG_ISSUES : []).filter(m => m.from <= new Date().toISOString().slice(0, 10)).pop();
+  const d = new Date().toLocaleDateString('en-US', {month: 'long', day: 'numeric'}), mag = (typeof MAG_ISSUES !== 'undefined' ? MAG_ISSUES : []).filter(m => m.from <= magToday()).pop();
   const first = DB.events.filter(e => e.date).map(e => e.date).sort()[0] || '2021-01-01', today = nwKey(Date.now());
   const shown = state.news.date ? new Date(state.news.date + 'T12:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: state.news.date.slice(0, 4) !== today.slice(0, 4) ? 'numeric' : undefined}) : d;
   return `<div class="nw"><div class="nw-top"><div><h1 class="nw-h1">WAM News</h1><label class="nw-date nw-dpick" title="Choose a date"><span id="nw-dlab">${esc(shown)}</span><span class="nw-dcar" aria-hidden="true">⌄</span><input type="date" id="nw-d" min="${esc(first)}" max="${esc(today)}" value="${esc(state.news.date || today)}" aria-label="Show news from a date"></label></div>${mag ? `<a class="nw-cta" href="mag/${mag.id}/">Read WAM Monthly</a>` : ''}</div>
@@ -9112,7 +9112,7 @@ function wkHero(next) {
   const q = nt.filter(n => n.type === 'Feud').pop() || nt.pop();
   const quote = q ? `<button type="button" class="wk-q" data-tab="storylines">${(q.who || [])[0] && F.has(q.who[0]) ? `<span class="wk-qa">${wkImg(q.who[0])}</span>` : ''}<span><span class="wk-qk">${esc(q.type === 'Feud' ? 'Bad blood' : q.type || 'Storyline')}</span><span class="wk-qt">${esc(q.text)}</span></span></button>` : '';
   /* tiles: newest magazine, stock movers, Grand Prix futures */
-  const today = new Date().toISOString().slice(0, 10), mag = (typeof MAG_ISSUES !== 'undefined' ? MAG_ISSUES : []).filter(m => m.from <= today).pop();
+  const today = magToday(), mag = (typeof MAG_ISSUES !== 'undefined' ? MAG_ISSUES : []).filter(m => m.from <= today).pop();
   const t1 = mag ? `<a class="wk-t" href="mag/${mag.id}/"><span class="wk-k">${magOpen(mag) ? 'Out now' : 'Latest issue'}</span><b class="wk-h">WAM Monthly<br>${esc(mag.label.split(' ')[0])}</b><img class="wk-cov" src="mag/${mag.id}/cover-thumb.jpg" alt="WAM Monthly ${esc(mag.label)} cover" loading="lazy">${magOpen(mag) ? `<span class="wk-p">Read it by ${esc(magLast(mag))}:</span><span class="wk-li"><i>50 Purse</i><i>Early Reader badge</i><i>Numbered cover card</i></span>` : `<span class="wk-p">${esc(mag.blurb)}</span>`}</a>` : '';
   const mv = Object.keys(STK).filter(id => STK[id].st === 'open' && stkHist(id).length > 1).map(id => [id, (stkPx(id) - stkPrev(id)) / (stkPrev(id) || 1)]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 4);
   const t2 = Object.keys(STK).length ? `<button type="button" class="wk-t" data-tab="stocks"><span class="wk-k">Search → Stocks</span><b class="wk-h">WAM<br>Stocks</b><span class="wk-p">Buy and sell fighters with your Purse. Prices move with every fight and all day long.</span><span class="wk-k sm">Biggest moves since last fight</span><span class="wk-st">${mv.map(([id, c]) => `<span><b>${esc(STK[id].t)}</b><em class="${c >= 0 ? 'up' : 'dn'}">${c >= 0 ? '+' : '−'}${Math.abs(c * 100).toFixed(2)}%</em></span>`).join('')}</span></button>` : '';
@@ -13534,13 +13534,14 @@ function newsHtml() {
   return `<div class="news-card glass"><div><p class="eyebrow">What's new · ${esc(timeAgo(n.updated_at))}</p><p>${esc(n.body)}</p></div>${l && l[0] ? `<button type="button" class="mc-btn sm" data-tab="${l[0]}">${esc(l[1])}</button>` : ''}</div>`;
 }
 /* ---------- WAM Monthly (the magazine): newest issue on Home ---------- */
-const MAG_ISSUES = [{id: '2026-11', label: 'November 2026', blurb: 'Four belts, four weeks. Plus the Grand Prix preview, the Sportsbook, Game Zone and more.', from: '2026-11-29'}];
+const magToday = () => { try { return new Date().toLocaleDateString('en-CA', {timeZone: 'America/Denver'}); } catch (e) { return new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 10); } };
+const MAG_ISSUES = [{id: '2026-11', label: 'November 2026', blurb: 'Four belts, four weeks. Plus the Grand Prix preview, the Sportsbook, Game Zone and more.', from: '2026-11-29'}, {id: '2026-12', label: 'December 2026', blurb: 'The 2026 year in review: every card, every title change, the Grand Prix, Plum and Devin’s farewell, your Awards ballot and a pull-out poster. 41 pages.', from: '2027-01-01'}];
 /* each issue's cover is a limited Mortem Card, only for fans who read it in week one */
 MAG_ISSUES.forEach(m => MCC.set('mag-' + m.id, {id: 'mag-' + m.id, kind: 'cover', r: 'cover', img: 'mag/' + m.id + '/cover-card.jpg', head: 'WAM Monthly ' + m.label, name: 'WAM Monthly ' + m.label, title: 'Cover card', ev: 'WAM Monthly', evFull: 'WAM Monthly ' + m.label, pos: 'Early Reader exclusive', why: 'Read the issue in its first week'}));
 /* the next issue, teased in the archive until it's out (matches the Next Month page in the current issue) */
-const MAG_NEXT = {id: '2026-12', label: 'December 2026', when: 'Late December', items: ['Who wins the Grand Prix? Every fight, every finish, the full bracket', 'Puff vs Frankie II: the heavyweight title rematch at WAM LXXI', 'The Mailbag: your letters, printed with your name', '2026: The Year in Review, plus your 2026 Wrapped', 'Another pull-out poster and a new numbered cover card']};
+const MAG_NEXT = {id: '2027-01', label: 'January 2027', when: 'End of January', items: ['The 2026 WAM Award winners, and how the fan vote went', 'Life after Plum and Devin: the Survivor title and Light Heavyweight', 'Russia Himself’s first defense: who’s next?', 'The Mailbag: your letters, printed with your name', 'A new pull-out poster and numbered cover card']};
 function magSoonHtml() {
-  const n = MAG_NEXT; if (!n || MAG_ISSUES.some(m => m.id === n.id && m.from <= new Date().toISOString().slice(0, 10))) return '';
+  const n = MAG_NEXT; if (!n || MAG_ISSUES.some(m => m.id === n.id && m.from <= magToday())) return '';
   return `<section class="sec"><h2 class="h2">Coming soon</h2><div class="mag-soon"><div class="mag-soon-cv" aria-hidden="true"><img src="mag/${MAG_ISSUES[MAG_ISSUES.length - 1].id}/cover-thumb.jpg" alt="" loading="lazy"><span class="ms-m">WAM MONTHLY</span><span class="ms-mo">${esc(n.label.split(' ')[0].toUpperCase())}</span><span class="ms-st">COMING SOON</span></div>
   <div class="mag-soon-tx"><span class="mag-k">Next issue · ${esc(n.when)}</span><b>WAM Monthly ${esc(n.label)}</b><ol>${n.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol><span class="mag-b">Free, like always. Read it in week one for the cover card.</span></div></div></section>`;
 }
@@ -13548,13 +13549,13 @@ function magSoonHtml() {
 const MAG_PRICE = 3.95;
 function magValue(m, i) {
   const months = Math.max(0, (Date.now() - magStart(m).getTime()) / (30.44 * 864e5)), prem = i === 0 ? 2.5 : 1;
-  const onStand = MAG_ISSUES.filter(x => x.from <= new Date().toISOString().slice(0, 10)).pop() === m;
+  const onStand = MAG_ISSUES.filter(x => x.from <= magToday()).pop() === m;
   const v = onStand ? MAG_PRICE * (i === 0 ? 1.6 : 1) : MAG_PRICE * prem * (1 + .35 * months);
   const last = onStand ? MAG_PRICE : MAG_PRICE * prem * (1 + .35 * Math.max(0, months - 1));
   return {v, up: v - last, onStand};
 }
 function viewMags() {
-  const today = new Date().toISOString().slice(0, 10), all = MAG_ISSUES.filter(x => x.from <= today), l = all.slice().reverse();
+  const today = magToday(), all = MAG_ISSUES.filter(x => x.from <= today), l = all.slice().reverse();
   const cur = l[0], back = l.slice(1), money = n => '$' + n.toFixed(2);
   const issue = (m, big) => { const i = MAG_ISSUES.indexOf(m), val = magValue(m, i);
     return `<a class="mag-issue${big ? ' big' : ''}" href="mag/${m.id}/"><img src="mag/${m.id}/cover-thumb.jpg" alt="WAM Monthly ${esc(m.label)} cover" width="360" height="466" loading="lazy"><span class="mag-k">${val.onStand ? 'On newsstands now' : 'Back issue'}${i === 0 ? ' · Premiere issue' : ''}</span><b>${esc(m.label)}</b><span class="mag-b">${esc(m.blurb)}</span>
@@ -13830,7 +13831,7 @@ async function magReward() {
 }
 addEventListener('pageshow', () => magReward()); document.addEventListener('visibilitychange', () => { if (!document.hidden) magReward(); });
 function magCardHtml() {
-  const today = new Date().toISOString().slice(0, 10), m = MAG_ISSUES.filter(x => x.from <= today).pop(); if (!m) return ''; if (Date.now() - Date.parse(m.from + 'T00:00:00') >= 7 * 864e5) return ''; // only on the home page for the issue's first week
+  const today = magToday(), m = MAG_ISSUES.filter(x => x.from <= today).pop(); if (!m) return ''; if (Date.now() - Date.parse(m.from + 'T00:00:00') >= 7 * 864e5) return ''; // only on the home page for the issue's first week
   return `<a class="mag-card glass" href="mag/${m.id}/"><img src="mag/${m.id}/cover-thumb.jpg" alt="WAM Monthly ${esc(m.label)} cover" width="84" height="109" loading="lazy"><span class="mag-txt"><span class="mag-k">New issue · WAM Monthly</span><b>${esc(m.label)}</b><span>${esc(m.blurb)}</span>${magHint(m)}</span><span class="mc-btn sm">Read it</span></a>`;
 }
 async function newsHydrate(root) { const s = root.querySelector('#news-slot'); if (!s) return; if (!NEWS.loaded) await newsLoad(); s.innerHTML = newsHtml(); }
