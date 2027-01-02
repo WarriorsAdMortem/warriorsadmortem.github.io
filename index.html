@@ -3000,9 +3000,9 @@ html.retro .mag-val .up{color:#007a00!important}
 .belt-cut .cutimg{height:100%;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(226,184,77,.5))}
 .belt-cut-tag{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:800 10px var(--f-data,system-ui);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--gold,#e2b84d);color:#1a1405;white-space:nowrap}
 .fo{margin:0 0 14px}
-.fo-stage{position:relative;display:flex;align-items:flex-end;height:310px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,rgba(200,40,40,.28),rgba(10,10,12,.2) 45%,rgba(10,10,12,.2) 55%,rgba(50,110,220,.26)),radial-gradient(120% 90% at 50% 0%,#24252b,#0b0b0e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.fo-side{position:relative;flex:1 1 0;height:100%;border:0;background:none;padding:14px 8px 0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:#fff;min-width:0}
-.fo-side .cutimg{height:250px;width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+.fo-stage{position:relative;display:flex;align-items:stretch;height:360px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,rgba(200,40,40,.28),rgba(10,10,12,.2) 45%,rgba(10,10,12,.2) 55%,rgba(50,110,220,.26)),radial-gradient(120% 90% at 50% 0%,#24252b,#0b0b0e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.fo-side{position:relative;flex:1 1 0;height:100%;border:0;background:none;padding:16px 6px 0;cursor:pointer;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:end;gap:6px;color:#fff;min-width:0}
+.fo-side .cutimg{height:100%;width:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
 .fo-side.r .cutimg{transform:scaleX(-1)}
 .fo-ph{width:132px;height:132px;max-width:100%;object-fit:cover;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
 .fo-side.l .fo-ph{box-shadow:0 0 0 2px rgba(230,70,70,.7),0 10px 24px rgba(0,0,0,.5)}.fo-side.r .fo-ph{box-shadow:0 0 0 2px rgba(80,140,255,.7),0 10px 24px rgba(0,0,0,.5)}
@@ -3014,7 +3014,7 @@ html.retro .mag-val .up{color:#007a00!important}
 .fo-kind{font:800 12px var(--f-data,system-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3,#8b8f9a)}
 #fo-cv{display:block;width:100%;max-width:540px;height:auto;margin:12px auto 0;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .fo-save{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}
-@media (max-width:420px){.belt-cut{height:240px;width:108px}.fo-side .cutimg{height:215px}.fo-stage{height:290px}}
+@media (max-width:420px){.belt-cut{height:240px;width:108px}.fo-stage{height:320px}}
 
 /* ===== light mode (generated from the dark styles by light_css.py, then hand fixes) ===== */
 :root[data-look="light"][data-look],:root[data-look="light"][data-look][data-theme],:root[data-look="light"][data-look][data-theme="dark"],:root[data-look="light"][data-look][data-theme="light"]{
@@ -15170,11 +15170,11 @@ async function foPoster() {
   x.save(); x.globalAlpha = .06; x.fillStyle = '#fff'; x.font = '900 420px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.fillText('VS', W / 2, 760); x.restore();
   const drawSide = async (id, left) => {
     const cx = left ? 285 : 795;
-    if (CUTS[id]) { const im = await loadImg(CUTS[id].src); if (im) { const h = 1280, w = im.width * h / im.height; x.save(); if (!left) { x.translate(W, 0); x.scale(-1, 1); } const px = left ? cx - w / 2 : W - cx - w / 2; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 40; x.drawImage(im, px, 215, w, h); x.restore(); } }
-    else { const im = await loadImg(avSrc(id)); if (im) { const s = 500, px = cx - s / 2, py = 330; x.save(); x.beginPath(); x.roundRect ? x.roundRect(px, py, s, s, 36) : x.rect(px, py, s, s); x.clip(); x.drawImage(im, px, py, s, s); const fade = x.createLinearGradient(0, py + s * .55, 0, py + s); fade.addColorStop(0, 'rgba(11,11,14,0)'); fade.addColorStop(1, 'rgba(11,11,14,.95)'); x.fillStyle = fade; x.fillRect(px, py, s, s); x.restore(); x.strokeStyle = left ? 'rgba(230,70,70,.8)' : 'rgba(80,140,255,.8)'; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(px, py, s, s, 36) : x.rect(px, py, s, s); x.stroke(); } }
+    if (CUTS[id]) { const im = await loadImg(CUTS[id].src); if (im) { const h = 990, w = im.width * h / im.height; x.save(); if (!left) { x.translate(W, 0); x.scale(-1, 1); } const px = left ? cx - w / 2 : W - cx - w / 2; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 40; x.drawImage(im, px, 215, w, h); x.restore(); } }
+    else { const im = await loadImg(avSrc(id)); if (im) { const s = 480, px = cx - s / 2, py = 470; x.save(); x.beginPath(); x.roundRect ? x.roundRect(px, py, s, s, 36) : x.rect(px, py, s, s); x.clip(); x.drawImage(im, px, py, s, s); const fade = x.createLinearGradient(0, py + s * .55, 0, py + s); fade.addColorStop(0, 'rgba(11,11,14,0)'); fade.addColorStop(1, 'rgba(11,11,14,.95)'); x.fillStyle = fade; x.fillRect(px, py, s, s); x.restore(); x.strokeStyle = left ? 'rgba(230,70,70,.8)' : 'rgba(80,140,255,.8)'; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(px, py, s, s, 36) : x.rect(px, py, s, s); x.stroke(); } }
   };
   await drawSide(a, true); await drawSide(b, false);
-  const shade = x.createLinearGradient(0, 900, 0, H); shade.addColorStop(0, 'rgba(8,8,10,0)'); shade.addColorStop(1, 'rgba(8,8,10,.96)'); x.fillStyle = shade; x.fillRect(0, 900, W, H - 900);
+  const shade = x.createLinearGradient(0, 1120, 0, H); shade.addColorStop(0, 'rgba(8,8,10,0)'); shade.addColorStop(1, 'rgba(8,8,10,.96)'); x.fillStyle = shade; x.fillRect(0, 1120, W, H - 1120);
   x.textAlign = 'center'; x.fillStyle = '#fff';
   x.font = '900 86px Inter, Arial, sans-serif'; x.fillText('WAM', W / 2, 135);
   x.font = '800 26px Inter, Arial, sans-serif'; x.fillStyle = gold ? '#e2b84d' : '#cfd3dc'; x.letterSpacing = '6px';
@@ -15182,9 +15182,9 @@ async function foPoster() {
   x.fillText(top, W / 2, 190); try { x.letterSpacing = '0px'; } catch (_) {}
   x.save(); x.font = 'italic 900 150px Inter, Arial, sans-serif'; x.fillStyle = gold ? '#e2b84d' : '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 30; x.fillText('VS', W / 2, 700); x.restore();
   const nm = (id, cx, col) => { const f = F.get(id); const n = fname(id).toUpperCase(); let fs = 78; x.font = `900 ${fs}px Inter, Arial, sans-serif`; while (x.measureText(n).width > 480 && fs > 40) { fs -= 4; x.font = `900 ${fs}px Inter, Arial, sans-serif`; }
-    x.fillStyle = '#fff'; x.fillText(n, cx, 1170); x.fillStyle = col; x.font = '800 30px Inter, Arial, sans-serif'; x.fillText([f.rec, f.title || (f.div ? f.div + (f.pos && f.pos !== 'C' ? ' #' + f.pos : '') : '')].filter(Boolean).join('  ·  ').toUpperCase(), cx, 1220); };
+    x.fillStyle = '#fff'; x.fillText(n, cx, 1250); x.fillStyle = col; x.font = '800 30px Inter, Arial, sans-serif'; x.fillText([f.rec, f.title || (f.div ? f.div + (f.pos && f.pos !== 'C' ? ' #' + f.pos : '') : '')].filter(Boolean).join('  ·  ').toUpperCase(), cx, 1292); };
   nm(a, 285, '#ff8a80'); nm(b, 795, '#8fb6ff');
-  x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '700 24px Inter, Arial, sans-serif'; x.fillText(sched ? 'LIVE · 8 PM ET' : 'WARRIORSADMORTEM.GITHUB.IO', W / 2, 1300);
+  x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '700 24px Inter, Arial, sans-serif'; x.fillText(sched ? 'LIVE · 8 PM ET' : 'WARRIORSADMORTEM.GITHUB.IO', W / 2, 1332);
   $('#fo-out').scrollIntoView({behavior: 'smooth', block: 'nearest'});
 }
 async function foPosterSave() {
