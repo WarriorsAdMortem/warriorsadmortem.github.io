@@ -2993,6 +2993,28 @@ html.retro .mag-val .up{color:#007a00!important}
 .ln-it.cur .ln-dot{background:var(--gold,#d4a72c)}
 @media (prefers-reduced-motion:reduce){.ln-it{opacity:1;transform:none;transition:none}}
 
+/* cutouts */
+.belt-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px;border-radius:var(--r);background:radial-gradient(70% 90% at 75% 40%,rgba(226,184,77,.16),transparent 70%)}
+.belt-hero .beltart{align-self:center}
+.belt-cut{position:relative;border:0;padding:0;background:none;cursor:pointer;height:300px;width:132px;display:flex;align-items:flex-end;justify-content:center}
+.belt-cut .cutimg{height:100%;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(226,184,77,.5))}
+.belt-cut-tag{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:800 10px var(--f-data,system-ui);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--gold,#e2b84d);color:#1a1405;white-space:nowrap}
+.fo{margin:0 0 14px}
+.fo-stage{position:relative;display:flex;align-items:flex-end;height:310px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,rgba(200,40,40,.28),rgba(10,10,12,.2) 45%,rgba(10,10,12,.2) 55%,rgba(50,110,220,.26)),radial-gradient(120% 90% at 50% 0%,#24252b,#0b0b0e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.fo-side{position:relative;flex:1 1 0;height:100%;border:0;background:none;padding:14px 8px 0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:#fff;min-width:0}
+.fo-side .cutimg{height:250px;width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+.fo-side.r .cutimg{transform:scaleX(-1)}
+.fo-ph{width:132px;height:132px;max-width:100%;object-fit:cover;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.fo-side.l .fo-ph{box-shadow:0 0 0 2px rgba(230,70,70,.7),0 10px 24px rgba(0,0,0,.5)}.fo-side.r .fo-ph{box-shadow:0 0 0 2px rgba(80,140,255,.7),0 10px 24px rgba(0,0,0,.5)}
+.fo-nm{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px 14px;min-width:0}
+.fo-nm b{font:900 17px/1.1 var(--f-display,system-ui);text-transform:uppercase}
+.fo-nm small{font:700 11.5px var(--f-data,system-ui);color:rgba(255,255,255,.7);margin-top:3px}
+.fo-vs{flex:none;align-self:center;font:italic 900 40px var(--f-display,system-ui);color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.7);padding:0 2px}
+.fo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.fo-kind{font:800 12px var(--f-data,system-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3,#8b8f9a)}
+#fo-cv{display:block;width:100%;max-width:540px;height:auto;margin:12px auto 0;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.fo-save{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}
+@media (max-width:420px){.belt-cut{height:240px;width:108px}.fo-side .cutimg{height:215px}.fo-stage{height:290px}}
 
 /* ===== light mode (generated from the dark styles by light_css.py, then hand fixes) ===== */
 :root[data-look="light"][data-look],:root[data-look="light"][data-look][data-theme],:root[data-look="light"][data-look][data-theme="dark"],:root[data-look="light"][data-look][data-theme="light"]{
@@ -3608,6 +3630,14 @@ html.retro .mag-val .up{color:#007a00!important}
 :root[data-look="light"] .ln-nums span:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:#706048}
 :root[data-look="light"] .ln-nums b:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:#1f1f1f}
 :root[data-look="light"] .ln-it.cur .ln-card:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:linear-gradient(90deg,rgba(212,167,44,.16),rgba(255,255,255,0.72))}
+:root[data-look="light"] .fo-stage:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:linear-gradient(90deg,rgba(200,40,40,.28),rgba(0,0,0,0.07) 45%,rgba(0,0,0,0.07) 55%,rgba(50,110,220,.26)),radial-gradient(120% 90% at 50% 0%,#ffffff,#f2f2f7)}
+:root[data-look="light"] .fo-side:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:#1f1f1f}
+:root[data-look="light"] .fo-ph:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){box-shadow:0 10px 24px rgba(0,0,0,0.14)}
+:root[data-look="light"] .fo-side.l .fo-ph:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){box-shadow:0 0 0 2px rgba(230,70,70,0.35),0 10px 24px rgba(0,0,0,0.14)}
+:root[data-look="light"] .fo-side.r .fo-ph:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){box-shadow:0 0 0 2px rgba(80,140,255,0.35),0 10px 24px rgba(0,0,0,0.14)}
+:root[data-look="light"] .fo-nm small:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:rgba(31,31,31,0.735)}
+:root[data-look="light"] .fo-vs:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:#1f1f1f;text-shadow:0 4px 18px rgba(0,0,0,0.084)}
+:root[data-look="light"] #fo-cv:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){box-shadow:0 14px 40px rgba(0,0,0,0.126)}
 /* hand fixes for light mode */
 :root[data-look="light"] .top .logo{filter:invert(1) brightness(.12)}
 :root[data-look="light"] body{background:#f2f2f7}
@@ -4296,7 +4326,7 @@ function viewTitles() {
     const reigns = b.reigns.map(rid => RG.get(rid));
     const cur = b.status === 'current' ? reigns.find(r => !r.end) : null;
     const champ = cur ? `<button type="button" class="belt-champ" data-open="fighter:${cur.holder}">${av(cur.holder, 'md')}<span><small>Champion · ${plural(cur.defenses, 'defense')}</small><b>${esc(fname(cur.holder))}</b></span></button>` : '';
-    return `<section class="beltbox">${beltImg(b.code)}<div class="belt-head"><h2 class="h2">${esc(b.name)}${b.status === 'legacy' ? ' ' + chip('Retired belt') : ''}</h2>${b.note ? `<p class="lede">${esc(b.note)}</p>` : ''}</div>${champ}<button type="button" class="mc-btn sm ln-play" data-open="lineage:${b.code}">▶ Watch the lineage</button>${titlePicture(b)}${beltTimeline(b)}${divisionRecords(b)}<div class="list lineage">${reigns.map(r => reignRow(r, false)).join('')}</div></section>`;
+    return `<section class="beltbox">${beltHero(b, cur)}<div class="belt-head"><h2 class="h2">${esc(b.name)}${b.status === 'legacy' ? ' ' + chip('Retired belt') : ''}</h2>${b.note ? `<p class="lede">${esc(b.note)}</p>` : ''}</div>${champ}<button type="button" class="mc-btn sm ln-play" data-open="lineage:${b.code}">▶ Watch the lineage</button>${titlePicture(b)}${beltTimeline(b)}${divisionRecords(b)}<div class="list lineage">${reigns.map(r => reignRow(r, false)).join('')}</div></section>`;
   };
   const tEvs = [...new Set(DB.fights.filter(x => x.title && x.res !== 'Scheduled' && spoilEv(x.ev)).map(x => x.ev))];
   return `<div class="page-h"><p class="eyebrow">Every reign, in order</p><h1 class="h1">Titles</h1><p class="lede">Tap a reign to see each title fight in it. In 2026 three divisions were renamed, so 2025 belts carry their new names here.</p></div>
@@ -5095,7 +5125,7 @@ function fillCompare() {
   const common = [...oa.keys()].filter(o => ob.has(o) && o !== a && o !== b);
   const res = arr => arr.map(r => `<i class="rs ${r === 'W' ? 'w' : r === 'L' ? 'l' : 'd'}">${r}</i>`).join('');
   const commonHtml = `<section class="sec"><h3 class="h3">Common opponents · ${common.length}</h3>${common.length ? `<div class="list">${common.map(o => `<button type="button" class="row-btn cmn" data-open="fighter:${o}"><span class="cmn-a">${res(oa.get(o))}</span><span class="cmn-m">${av(o, 'sm')}<b>${esc(fname(o))}</b></span><span class="cmn-b">${res(ob.get(o))}</span></button>`).join('')}</div>` : '<p class="empty">No shared opponents yet.</p>'}</section>`;
-  $('#list').innerHTML = tape + meetHtml + predictHtml(a, b) + commonHtml + rankCompareHtml(a, b) + radarHtml(a, b);
+  $('#list').innerHTML = cmpStage(a, b) + tape + meetHtml + predictHtml(a, b) + commonHtml + rankCompareHtml(a, b) + radarHtml(a, b);
 }
 
 /* ---------- upsets ---------- */
@@ -15112,6 +15142,59 @@ function sheetCxl(cid) {
   <p class="idline">Cancelled bout ID ${esc(cid.toUpperCase())} · Event ID ${esc(e.id.toUpperCase())}</p>`;
 }
 const SHEETS = {display: sheetSettings, settings: sheetSettings, schedule: sheetSchedule, install: sheetInstall, privacy: sheetPrivacy, fan: sheetFan, account: sheetAccount, cxl: sheetCxl, fighter: sheetFighter, event: sheetEvent, fight: sheetFight, rival: sheetRival, reign: sheetReign, search: sheetSearch, notifs: sheetNotifs, arcedit: sheetArcEdit, results: sheetResults, coming: sheetComing, stock: sheetStock, article: sheetArticle, ballot: sheetBallot, votes: sheetVotes, year: sheetYear, lineage: sheetLineage};
+/* ===== Full-body cutouts: title pages, tale of the tape, face-off posters ===== */
+const avSrc = id => PH.has(id) ? ((DB.img && DB.img[id]) || `images/${id}.jpg`) : '';
+const CUTS = {'ftr-092': {src: 'images/cut/ftr-092.webp', w: 493, h: 1140}};
+const cutImg = (id, cls = '') => CUTS[id] ? `<img class="cutimg ${cls}" src="${CUTS[id].src}" alt="${esc(fname(id))}" loading="lazy" decoding="async">` : '';
+function beltHero(b, cur) {
+  const art = beltImg(b.code);
+  if (!cur || !CUTS[cur.holder]) return art;
+  return `<div class="belt-hero">${art}<button type="button" class="belt-cut" data-open="fighter:${cur.holder}" aria-label="${esc(fname(cur.holder))}, champion">${cutImg(cur.holder)}<span class="belt-cut-tag">Champion</span></button></div>`;
+}
+function cmpStage(a, b) {
+  const sched = DB.fights.find(x => x.res === 'Scheduled' && spoilEv(x.ev) && ((x.a.id === a && x.b.id === b) || (x.a.id === b && x.b.id === a)));
+  const side = (id, s) => `<button type="button" class="fo-side ${s}${CUTS[id] ? ' cut' : ''}" data-open="fighter:${id}">${CUTS[id] ? cutImg(id) : `<img class="fo-ph" src="${esc(avSrc(id))}" alt="" loading="lazy">`}<span class="fo-nm"><b>${esc(fname(id))}</b><small>${esc(F.get(id).rec)}${F.get(id).title ? ' · ' + esc(F.get(id).title) : ''}</small></span></button>`;
+  return `<section class="fo"><div class="fo-stage">${side(a, 'l')}<span class="fo-vs">VS</span>${side(b, 'r')}</div>
+  <div class="fo-bar"><span class="fo-kind">${sched ? esc(evShort(sched.ev)) + (sched.title ? ' · Title fight' : '') : 'Dream matchup'}</span><button type="button" class="mc-btn sm" data-act="fposter">Make a poster</button></div>
+  <div id="fo-out" hidden><canvas id="fo-cv" width="1080" height="1350"></canvas><div class="fo-save"><button type="button" class="mc-btn" data-act="fposter-save">Save poster</button><span id="fo-msg" class="muted"></span></div></div></section>`;
+}
+const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+async function foPoster() {
+  const {a, b} = state.compare; const cv = $('#fo-cv'); if (!cv) return; $('#fo-out').hidden = false;
+  const x = cv.getContext('2d'), W = 1080, H = 1350;
+  const sched = DB.fights.find(f => f.res === 'Scheduled' && spoilEv(f.ev) && ((f.a.id === a && f.b.id === b) || (f.a.id === b && f.b.id === a)));
+  const A = F.get(a), B = F.get(b); const gold = /Champion/.test((A.title || '') + (B.title || ''));
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2a0d0d'); g.addColorStop(.5, '#0b0b0e'); g.addColorStop(1, '#0d1626'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const rg = (cx, col) => { const r = x.createRadialGradient(cx, 560, 20, cx, 560, 520); r.addColorStop(0, col); r.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = r; x.fillRect(0, 0, W, H); };
+  rg(250, 'rgba(200,40,40,.35)'); rg(830, 'rgba(50,110,220,.32)');
+  x.save(); x.globalAlpha = .06; x.fillStyle = '#fff'; x.font = '900 420px Inter, Arial, sans-serif'; x.textAlign = 'center'; x.fillText('VS', W / 2, 760); x.restore();
+  const drawSide = async (id, left) => {
+    const cx = left ? 285 : 795;
+    if (CUTS[id]) { const im = await loadImg(CUTS[id].src); if (im) { const h = 1280, w = im.width * h / im.height; x.save(); if (!left) { x.translate(W, 0); x.scale(-1, 1); } const px = left ? cx - w / 2 : W - cx - w / 2; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 40; x.drawImage(im, px, 215, w, h); x.restore(); } }
+    else { const im = await loadImg(avSrc(id)); if (im) { const s = 500, px = cx - s / 2, py = 330; x.save(); x.beginPath(); x.roundRect ? x.roundRect(px, py, s, s, 36) : x.rect(px, py, s, s); x.clip(); x.drawImage(im, px, py, s, s); const fade = x.createLinearGradient(0, py + s * .55, 0, py + s); fade.addColorStop(0, 'rgba(11,11,14,0)'); fade.addColorStop(1, 'rgba(11,11,14,.95)'); x.fillStyle = fade; x.fillRect(px, py, s, s); x.restore(); x.strokeStyle = left ? 'rgba(230,70,70,.8)' : 'rgba(80,140,255,.8)'; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(px, py, s, s, 36) : x.rect(px, py, s, s); x.stroke(); } }
+  };
+  await drawSide(a, true); await drawSide(b, false);
+  const shade = x.createLinearGradient(0, 900, 0, H); shade.addColorStop(0, 'rgba(8,8,10,0)'); shade.addColorStop(1, 'rgba(8,8,10,.96)'); x.fillStyle = shade; x.fillRect(0, 900, W, H - 900);
+  x.textAlign = 'center'; x.fillStyle = '#fff';
+  x.font = '900 86px Inter, Arial, sans-serif'; x.fillText('WAM', W / 2, 135);
+  x.font = '800 26px Inter, Arial, sans-serif'; x.fillStyle = gold ? '#e2b84d' : '#cfd3dc'; x.letterSpacing = '6px';
+  const top = sched ? (evShort(sched.ev) + (sched.title ? ' · TITLE FIGHT' : '')).toUpperCase() : 'DREAM MATCHUP';
+  x.fillText(top, W / 2, 190); try { x.letterSpacing = '0px'; } catch (_) {}
+  x.save(); x.font = 'italic 900 150px Inter, Arial, sans-serif'; x.fillStyle = gold ? '#e2b84d' : '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 30; x.fillText('VS', W / 2, 700); x.restore();
+  const nm = (id, cx, col) => { const f = F.get(id); const n = fname(id).toUpperCase(); let fs = 78; x.font = `900 ${fs}px Inter, Arial, sans-serif`; while (x.measureText(n).width > 480 && fs > 40) { fs -= 4; x.font = `900 ${fs}px Inter, Arial, sans-serif`; }
+    x.fillStyle = '#fff'; x.fillText(n, cx, 1170); x.fillStyle = col; x.font = '800 30px Inter, Arial, sans-serif'; x.fillText([f.rec, f.title || (f.div ? f.div + (f.pos && f.pos !== 'C' ? ' #' + f.pos : '') : '')].filter(Boolean).join('  ·  ').toUpperCase(), cx, 1220); };
+  nm(a, 285, '#ff8a80'); nm(b, 795, '#8fb6ff');
+  x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '700 24px Inter, Arial, sans-serif'; x.fillText(sched ? 'LIVE · 8 PM ET' : 'WARRIORSADMORTEM.GITHUB.IO', W / 2, 1300);
+  $('#fo-out').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+async function foPosterSave() {
+  const cv = $('#fo-cv'), msg = $('#fo-msg'); if (!cv) return; const {a, b} = state.compare;
+  const name = `wam-${slugify(fname(a))}-vs-${slugify(fname(b))}.png`; const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  try { const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (dl) { await dl.save({filename: name, data: blob}); if (msg) msg.textContent = 'Saved.'; return; } } catch (e) { if (msg) msg.textContent = e && e.code === 'declined' ? '' : 'Saving is not available here. Press and hold the poster to save it.'; return; }
+  if (ON_SITE) { try { const f = new File([blob], name, {type: 'image/png'}); if (navigator.canShare && matchMedia('(pointer:coarse)').matches && navigator.canShare({files: [f]})) { await navigator.share({files: [f]}); if (msg) msg.textContent = ''; return; } } catch (e) {}
+    const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000); return; }
+  if (msg) msg.textContent = 'Press and hold the poster to save it.';
+}
 const CRUMB = {display:'Settings', settings:'Settings', schedule:'Schedule', install:'Get the app', privacy:'Privacy', fan:'Fan', account:'Account', cxl:'Cancelled bout', fighter:'Fighter', event:'Event', fight:'Fight', rival:'Rivalry', reign:'Title reign', search:'Search', notifs:'Notifications', arcedit:'Arcade ratings', results:'Enter results', coming:'Coming up', stock:'Stock', article:'News', ballot:'Ballot', year:'WAM 2026', lineage:'Lineage'};
 
 /* ---------- navigation ---------- */
@@ -15709,6 +15792,8 @@ document.addEventListener('click', ev => {
   else if (act && act.indexOf('arcstory:') === 0) { const id = act.slice(9), s = state.arcade; if (styOut(id)) { s.game = 'story'; s.cab = true; Object.assign(styState(), {who: id, view: 'menu', ch: 0, line: 0, part: 'pre', res: null}); closeSheet(); setTab('arcade'); } }
   else if (act && act.indexOf('arcfight:') === 0) { const [, a, b] = act.split(':'); const s = state.arcade; s.game = 'exhib'; s.p1 = a; s.p2 = b; s.fmt = '5'; closeSheet(); setTab('arcade'); }
   else if (act === 'swap') { const s = state.compare; [s.a, s.b] = [s.b, s.a]; render(); }
+  else if (act === 'fposter') foPoster();
+  else if (act === 'fposter-save') foPosterSave();
   else if (act && act.indexOf('cmp:') === 0) { const id = act.slice(4); const s = state.compare; if (s.a !== id) { s.b = s.a; s.a = id; } closeSheet(); setTab('compare'); }
 });
 document.addEventListener('input', ev => {
