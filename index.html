@@ -2992,6 +2992,43 @@ html.retro .mag-val .up{color:#007a00!important}
 .ln-it.cur .ln-card{border-color:rgba(212,167,44,.55);background:linear-gradient(90deg,rgba(212,167,44,.16),rgba(255,255,255,.04))}
 .ln-it.cur .ln-dot{background:var(--gold,#d4a72c)}
 @media (prefers-reduced-motion:reduce){.ln-it{opacity:1;transform:none;transition:none}}
+/* 360° model */
+.mdl{--mg:#c9ccd4;--mg2:rgba(255,255,255,.08);margin:14px 0 6px;user-select:none;-webkit-user-select:none}
+.mdl.gold{--mg:#e2b84d;--mg2:rgba(226,184,77,.14)}
+.mdl-stage{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(120% 70% at 50% 8%,#2a2c33 0%,#121318 55%,#07080a 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 20px 50px rgba(0,0,0,.35);padding:22px 0 30px;touch-action:pan-y;cursor:grab;outline:none;min-height:340px}
+.mdl-stage:active{cursor:grabbing}
+.mdl-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--mg)}
+.mdl-bgword{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:900 124px/1 var(--f-display,system-ui);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none}
+.mdl.gold .mdl-bgword{-webkit-text-stroke-color:rgba(226,184,77,.16)}
+.mdl-spot{position:absolute;inset:-10% 10% 30%;background:radial-gradient(50% 60% at 50% 30%,var(--mg2),transparent 70%);pointer-events:none;filter:blur(6px)}
+.mdl-floor{position:absolute;left:50%;bottom:18px;width:64%;height:54px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),transparent 72%);pointer-events:none}
+.mdl-ring{position:absolute;left:50%;bottom:-4px;width:74%;max-width:420px;transform:translateX(-50%) scaleY(.2);overflow:visible;pointer-events:none;opacity:.9}
+.mdl-ring circle{fill:none;stroke:var(--mg);stroke-opacity:.35;stroke-width:1.2}
+.mdl-ring line{stroke:var(--mg);stroke-opacity:.5;stroke-width:1.4}
+.mdl-ring text{fill:var(--mg);font:800 11px system-ui}
+.mdl.face .mdl-ring,.mdl.face .mdl-floor{display:none}
+.mdl-fig{position:relative;margin:0 auto;height:min(64vh,560px);max-width:100%;will-change:transform}
+.mdl.face .mdl-fig{height:min(50vh,430px)}.mdl.face .mdl-l{-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%)}
+.mdl-l{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity,transform}
+.mdl-l img{position:absolute;max-width:none!important;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 0 18px rgba(0,0,0,.45))}
+.mdl.gold .mdl-l img{filter:drop-shadow(0 0 1px rgba(226,184,77,.55)) drop-shadow(0 0 22px rgba(226,184,77,.12))}
+.mdl-hud{position:absolute;left:16px;top:14px;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.mdl-deg{font:900 30px/1 var(--f-display,system-ui);color:var(--mg);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.mdl-lab{font:700 11px var(--f-data,system-ui);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.mdl-tags{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+.mdl-tags span{font:800 11px var(--f-data,system-ui);letter-spacing:.06em;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.45);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);white-space:nowrap}
+.mdl-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:700 11px var(--f-data,system-ui);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.mdl-hint span{display:inline-block;animation:mdlnudge 1.6s ease-in-out infinite}.mdl-hint span:last-child{animation-direction:reverse}
+@keyframes mdlnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+.mdl.touched .mdl-hint{opacity:0}
+.mdl-ctl{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.mdl-seg{display:flex;padding:3px;border-radius:999px;background:var(--surface,#16171c);box-shadow:inset 0 0 0 1px var(--line,rgba(255,255,255,.1))}
+.mdl-seg button,.mdl-btn{appearance:none;border:0;background:none;color:inherit;font:700 13px var(--f-data,system-ui);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.mdl-seg button[aria-pressed="true"]{background:var(--mg);color:#111}
+.mdl-btn{background:var(--surface,#16171c);box-shadow:inset 0 0 0 1px var(--line,rgba(255,255,255,.1));min-width:44px;font-size:15px}
+.mdl.spin [data-mdlspin]{background:var(--mg);color:#111}
+@media (max-width:420px){.mdl-bgword{font-size:88px}.mdl-fig{height:min(58vh,470px)}.mdl-deg{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.mdl-hint span{animation:none}}
 
 /* ===== light mode (generated from the dark styles by light_css.py, then hand fixes) ===== */
 :root[data-look="light"][data-look],:root[data-look="light"][data-look][data-theme],:root[data-look="light"][data-look][data-theme="dark"],:root[data-look="light"][data-look][data-theme="light"]{
@@ -3607,6 +3644,13 @@ html.retro .mag-val .up{color:#007a00!important}
 :root[data-look="light"] .ln-nums span:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:#706048}
 :root[data-look="light"] .ln-nums b:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:#1f1f1f}
 :root[data-look="light"] .ln-it.cur .ln-card:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:linear-gradient(90deg,rgba(212,167,44,.16),rgba(255,255,255,0.72))}
+:root[data-look="light"] .mdl-stage:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:radial-gradient(120% 70% at 50% 8%,#ffffff 0%,#ffffff 55%,#f2f2f7 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 20px 50px rgba(0,0,0,0.098)}
+:root[data-look="light"] .mdl-floor:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:radial-gradient(50% 50% at 50% 50%,rgba(242,242,247,0.75),transparent 72%)}
+:root[data-look="light"] .mdl-lab:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:rgba(31,31,31,0.63)}
+:root[data-look="light"] .mdl-tags span:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:rgba(0,0,0,0.158);color:#1f1f1f}
+:root[data-look="light"] .mdl-hint:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){color:rgba(31,31,31,0.578)}
+:root[data-look="light"] .mdl-seg:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:var(--surface,#ffffff)}
+:root[data-look="light"] .mdl-btn:not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero) *):not(:is(.tinted,.dl-prev,.disp-sw i,.live-pill *,.live-pill,.lightbox,.mc-card,.mc-pkart,.mc-pack,.arc-stage,.arc-screen,#splash,.peek-card .pv-poster,.ev-pic,.home-poster,.ev-hero)){background:var(--surface,#ffffff)}
 /* hand fixes for light mode */
 :root[data-look="light"] .top .logo{filter:invert(1) brightness(.12)}
 :root[data-look="light"] body{background:#f2f2f7}
@@ -15111,6 +15155,110 @@ function sheetCxl(cid) {
   <p class="idline">Cancelled bout ID ${esc(cid.toUpperCase())} · Event ID ${esc(e.id.toUpperCase())}</p>`;
 }
 const SHEETS = {display: sheetSettings, settings: sheetSettings, schedule: sheetSchedule, install: sheetInstall, privacy: sheetPrivacy, fan: sheetFan, account: sheetAccount, cxl: sheetCxl, fighter: sheetFighter, event: sheetEvent, fight: sheetFight, rival: sheetRival, reign: sheetReign, search: sheetSearch, notifs: sheetNotifs, arcedit: sheetArcEdit, results: sheetResults, coming: sheetComing, stock: sheetStock, article: sheetArticle, ballot: sheetBallot, votes: sheetVotes, year: sheetYear, lineage: sheetLineage};
+/* ===== 360° fighter model turnaround ===== */
+const MODELS = {
+  'ftr-092': {src: 'images/models/ftr-092.webp', v: 2, body: {w: 520, h: 1140, y: 0, f: ['Front', 'Three-quarter', 'Profile', 'Back'], side: 'L'}, face: {w: 520, h: 783, y: 1140, f: ['Front', 'Three-quarter', 'Profile', 'Back'], side: 'R'}}
+};
+/* keyframes every 45°: [frame, mirrored]; null = blend through */
+function mdlKeys(set) {
+  const sideR = set.side === 'R';
+  return [[0, false], [1, false], [2, !sideR], null, [3, false], null, [2, sideR], [1, true]];
+}
+function mdlHtml(id) {
+  const M = MODELS[id]; if (!M) return '';
+  const f = F.get(id);
+  const gold = f && /Champion/.test(f.title || '');
+  const bits = [f && f.ht, f && f.rec, f && f.streak && f.streak.startsWith('W') ? f.streak.replace('W', 'W') + ' streak' : '', f && f.div].filter(Boolean);
+  return `<section class="mdl${gold ? ' gold' : ''}" data-mdl="${id}" aria-label="360 degree model of ${esc(f ? f.name : '')}">
+  <div class="mdl-stage" tabindex="0" aria-roledescription="rotatable model">
+   <div class="mdl-bgword" aria-hidden="true">${esc((f ? f.name : '').split(' ').pop().toUpperCase())}</div>
+   <div class="mdl-spot" aria-hidden="true"></div>
+   <svg class="mdl-ring" viewBox="-100 -100 200 200" aria-hidden="true"><g class="mdl-ticks">${Array.from({length: 72}, (_, i) => `<line x1="0" y1="${i % 9 === 0 ? -98 : -98}" x2="0" y2="${i % 9 === 0 ? -86 : -92}" transform="rotate(${i * 5})"/>`).join('')}<text x="0" y="-74" text-anchor="middle">N</text></g><circle r="99" /></svg>
+   <div class="mdl-floor" aria-hidden="true"></div>
+   <div class="mdl-fig"><div class="mdl-l a"><img alt="" draggable="false" decoding="async"></div><div class="mdl-l b"><img alt="" draggable="false" decoding="async"></div></div>
+   <div class="mdl-hud"><span class="mdl-deg">000°</span><span class="mdl-lab">Front</span></div>
+   <div class="mdl-hint" aria-hidden="true"><span>⟵</span> drag to spin <span>⟶</span></div>
+   ${bits.length ? `<div class="mdl-tags">${bits.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}
+  </div>
+  <div class="mdl-ctl">
+   <div class="mdl-seg" role="tablist"><button type="button" data-mdlset="body" aria-pressed="true">Body</button><button type="button" data-mdlset="face" aria-pressed="false">Face</button></div>
+   <button type="button" class="mdl-btn" data-mdlstep="-45" aria-label="Turn left">↺</button>
+   <button type="button" class="mdl-btn" data-mdlspin aria-label="Spin">Spin</button>
+   <button type="button" class="mdl-btn" data-mdlstep="45" aria-label="Turn right">↻</button>
+  </div>
+ </section>`;
+}
+function mdlSnap(K, a, dir) {
+  const ok = i => !!K[((i % 8) + 8) % 8];
+  if (!dir) { let best = null; for (let i = Math.floor(a / 45) - 2; i <= Math.floor(a / 45) + 3; i++) if (ok(i) && (best == null || Math.abs(i * 45 - a) < Math.abs(best - a))) best = i * 45; return best; }
+  let i = Math.round(a / 45) + dir; while (!ok(i)) i += dir; return i * 45;
+}
+function mdlMount(root) {
+  const el = root.querySelector('.mdl'); if (!el || el.__m) return; el.__m = 1;
+  const M = MODELS[el.dataset.mdl]; let set = 'body', ang = 0, vel = 0, drag = null, raf = 0, target = null, spinning = false, last = 0;
+  const stage = el.querySelector('.mdl-stage'), fig = el.querySelector('.mdl-fig'), A = el.querySelector('.mdl-l.a'), B = el.querySelector('.mdl-l.b');
+  const deg = el.querySelector('.mdl-deg'), lab = el.querySelector('.mdl-lab'), ring = el.querySelector('.mdl-ticks');
+  const url = M.src + '?v=' + M.v;
+  [A, B].forEach(l => l.querySelector('img').src = url);
+  function size() {
+    const S = M[set]; fig.style.aspectRatio = S.w + '/' + S.h; el.classList.toggle('face', set === 'face');
+  }
+  function place(layer, key, op, squash) {
+    const S = M[set], img = layer.querySelector('img'), W = layer.clientWidth || fig.clientWidth, sc = W / S.w;
+    img.style.width = (S.w * 4 * sc) + 'px'; img.style.left = (-key[0] * W) + 'px'; img.style.top = (-S.y * sc) + 'px';
+    layer.style.opacity = op; layer.style.transform = `scaleX(${(key[1] ? -1 : 1) * squash})`;
+  }
+  function draw() {
+    const K = mdlKeys(M[set]); const a = ((ang % 360) + 360) % 360;
+    let i0 = Math.floor(a / 45), i1 = (i0 + 1) % 8;
+    while (!K[i0]) i0 = (i0 + 7) % 8;
+    while (!K[i1]) i1 = (i1 + 1) % 8;
+    const a0 = i0 * 45, a1 = i1 * 45 + (i1 * 45 <= a0 ? 360 : 0), aa = a < a0 ? a + 360 : a;
+    let t = (aa - a0) / (a1 - a0); t = t * t * (3 - 2 * t);
+    const sq = 1 - 0.07 * Math.sin(Math.PI * t);
+    place(A, K[i0], 1 - t, sq); place(B, K[i1], t, sq);
+    fig.style.transform = `translateX(${Math.sin(a * Math.PI / 180) * 2}%)`;
+    const d = Math.round(a) % 360; deg.textContent = String(d).padStart(3, '0') + '°';
+    const near = K[Math.round(a / 45) % 8]; lab.textContent = near ? M[set].f[near[0]] + (near[0] === 2 ? (near[1] === (M[set].side === 'R') ? ' · left' : ' · right') : near[0] === 1 ? (near[1] ? ' · left' : ' · right') : '') : 'Turning';
+    ring.setAttribute('transform', `rotate(${-a})`);
+  }
+  function tick(ts) {
+    const dt = Math.min(50, ts - (last || ts)); last = ts;
+    if (spinning) { ang += dt * 0.09; }
+    else if (!drag && target != null) { const d = target - ang; ang += d * Math.min(1, dt * 0.012); if (Math.abs(d) < 0.3) { ang = target; target = null; } }
+    else if (!drag && Math.abs(vel) > 0.01) { ang += vel * dt; vel *= Math.pow(0.992, dt); if (Math.abs(vel) < 0.02) { vel = 0; target = mdlSnap(mdlKeys(M[set]), ang, 0); } }
+    draw();
+    if (spinning || drag || target != null || Math.abs(vel) > 0.01) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+  }
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  stage.addEventListener('pointerdown', e => { if (e.button > 0) return; drag = {x: e.clientX, y: e.clientY, a: ang, t: performance.now(), lx: e.clientX, id: e.pointerId, live: false}; spinning = false; el.classList.remove('spin'); target = null; vel = 0; el.classList.add('touched'); });
+  stage.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.live) { if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { drag.live = true; try { stage.setPointerCapture(e.pointerId); } catch (_) {} } else if (Math.abs(dy) > 8) { drag = null; return; } else return; }
+    const now = performance.now(); vel = (e.clientX - drag.lx) * 0.55 / Math.max(8, now - drag.t); drag.t = now; drag.lx = e.clientX;
+    ang = drag.a + dx * 0.55; go();
+  });
+  const end = () => { if (!drag) return; const was = drag.live; drag = null; if (!was) return; if (Math.abs(vel) < 0.05) target = mdlSnap(mdlKeys(M[set]), ang, 0); go(); };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); target = mdlSnap(mdlKeys(M[set]), ang, e.key === 'ArrowRight' ? 1 : -1); go(); } });
+  el.addEventListener('click', e => {
+    const s = e.target.closest('[data-mdlset]'), st = e.target.closest('[data-mdlstep]'), sp = e.target.closest('[data-mdlspin]');
+    if (s) { set = s.dataset.mdlset; el.querySelectorAll('[data-mdlset]').forEach(b => b.setAttribute('aria-pressed', String(b === s))); size(); draw(); }
+    if (st) { spinning = false; el.classList.remove('spin'); target = mdlSnap(mdlKeys(M[set]), ang, +st.dataset.mdlstep > 0 ? 1 : -1); go(); }
+    if (sp) { spinning = !spinning; el.classList.toggle('spin', spinning); if (!spinning) target = mdlSnap(mdlKeys(M[set]), ang, 0); go(); }
+  });
+  size();
+  const img = A.querySelector('img');
+  const start = () => { el.classList.add('ready'); draw();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { /* intro: one full turn that lands on the front */ ang = -360; target = 0; go(); } };
+  if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, {once: true});
+  new ResizeObserver(() => draw()).observe(fig);
+}
+{
+  const sf0 = SHEETS.fighter;
+  SHEETS.fighter = id => { const h = sf0(id); const m = mdlHtml(id); if (!m) return h; const c = h.indexOf('data-act="cmp:'); const i = c < 0 ? -1 : h.indexOf('</div>', c); setTimeout(() => { const s = document.getElementById('sheet'); if (s) mdlMount(s); }, 0); return i < 0 ? m + h : h.slice(0, i + 6) + m + h.slice(i + 6); };
+}
 const CRUMB = {display:'Settings', settings:'Settings', schedule:'Schedule', install:'Get the app', privacy:'Privacy', fan:'Fan', account:'Account', cxl:'Cancelled bout', fighter:'Fighter', event:'Event', fight:'Fight', rival:'Rivalry', reign:'Title reign', search:'Search', notifs:'Notifications', arcedit:'Arcade ratings', results:'Enter results', coming:'Coming up', stock:'Stock', article:'News', ballot:'Ballot', year:'WAM 2026', lineage:'Lineage'};
 
 /* ---------- navigation ---------- */
